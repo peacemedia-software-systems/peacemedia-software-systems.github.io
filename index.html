@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peacemedia Software Systems | Deterministic Infrastructure & Zero-Trust Architecture</title>
+  <meta name="description" content="Peacemedia Software Systems architects deterministic zero-trust middleware, offline-first PWAs, and high-reliability enterprise infrastructure." />
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --surface: #111827;
+      --surface-border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --badge-bg: rgba(56, 189, 248, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--surface-border);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.85rem);
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #05080f;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--surface-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .card-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .principal-box {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .principal-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .principal-role {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .principal-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">Peacemedia <span>Software Systems</span></a>
+      <span class="status-pill">SYSTEMS ARCHITECTURE // ZERO-TRUST</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Deterministic Enterprise Infrastructure</div>
+      <h1>Zero-Trust Middleware &amp; Offline-First Systems Architecture</h1>
+      <p class="lead">
+        Peacemedia Software Systems engineers mathematically deterministic execution layers, air-gapped Progressive Web Apps, and cryptographic governance gateways for aviation, regulated enterprises, and mission-critical operations.
+      </p>
+      <div class="cta-group">
+        <a href="mailto:peace@peacemediasystems.com?subject=Architecture%20%26%20Systems%20Inquiry" class="btn btn-primary">Initiate Technical Brief</a>
+        <a href="#capabilities" class="btn btn-secondary">Explore Architecture</a>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <h2 class="section-title">Core Architectural Pillars</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag">01 // GOVERNANCE &amp; ENCLAVES</span>
+          <h3>AI Governance Compliance Cage</h3>
+          <p>Stateless, zero-trust middleware that sanitizes LLM prompts, enforces deterministic JSON schemas, and writes tamper-evident cryptographic audit trails in SQLCipher.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">02 // EDGE &amp; AVIATION OPS</span>
+          <h3>Offline-First Operational PWAs</h3>
+          <p>Local-custody browser applications built with IndexedDB and cryptographic token verification—eliminating cloud latency, external API exposure, and connectivity failure.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">03 // DATA &amp; INTEGRATION</span>
+          <h3>DB Triage &amp; Integration Gateways</h3>
+          <p>Lock-isolation engines and Ed25519 human-approval gateways bridging autonomous workflows with legacy ERP, financial, and cloud infrastructure.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Leadership &amp; Practice</h2>
+      <div class="principal-box">
+        <h3>Peace Chibueze</h3>
+        <div class="principal-role">Principal Systems Architect &amp; Founder — Peacemedia Software Systems</div>
+        <p>
+          Specializing in first-principles bottleneck elimination, data sovereignty, and deterministic rule-based systems across aviation operations, financial compliance, and enterprise cloud security.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Peacemedia Software Systems. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="mailto:peace@peacemediasystems.com">peace@peacemediasystems.com</a>
+        <a href="mailto:peacemedia.ai.bizleads@gmail.com">peacemedia.ai.bizleads@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
