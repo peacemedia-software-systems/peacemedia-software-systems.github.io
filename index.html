@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peacemedia Software Systems | Deterministic Infrastructure & Zero-Trust Architecture</title>
-  <meta name="description" content="Peacemedia Software Systems architects deterministic zero-trust middleware, offline-first PWAs, and high-reliability enterprise infrastructure." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peacemedia Software Systems | Principal Systems Architecture</title>
+  <meta name="description" content="Deterministic systems architecture, zero-trust infrastructure, and offline-first governance engines for family offices, private aviation, and regulated enterprises.">
   <style>
     :root {
-      --bg: #0a0e17;
-      --surface: #111827;
-      --surface-border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --badge-bg: rgba(56, 189, 248, 0.1);
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --text-primary: #111111;
+      --text-secondary: #4a4a4a;
+      --text-muted: #767676;
+      --border: #e2e2e2;
+      --accent: #111111;
     }
 
     * {
@@ -23,274 +22,513 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Georgia", "Times New Roman", serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--text-primary);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 960px;
+    /* Navigation Bar */
+    nav {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    header {
-      border-bottom: 1px solid var(--surface-border);
-      padding: 20px 0;
-    }
-
-    .nav {
+      padding: 28px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text);
+      color: var(--text-primary);
       text-decoration: none;
     }
 
-    .brand span {
-      color: var(--accent);
+    .nav-links {
+      display: flex;
+      gap: 24px;
     }
 
-    .status-pill {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .nav-links a {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    .hero {
-      padding: 64px 0 48px;
-      border-bottom: 1px solid var(--surface-border);
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Hero Section */
+    header {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 96px 24px 72px;
+      border-bottom: 1px solid var(--border);
     }
 
     .eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      color: var(--accent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: clamp(1.9rem, 4.5vw, 2.85rem);
-      line-height: 1.18;
-      font-weight: 800;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      font-size: 1.08rem;
-      color: var(--muted);
-      max-width: 720px;
-      margin-bottom: 32px;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #05080f;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--surface-border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-    }
-
-    .section {
-      padding: 52px 0;
-      border-bottom: 1px solid var(--surface-border);
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
       margin-bottom: 24px;
+      color: var(--text-primary);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+    .hero-sub {
+      font-size: 19px;
+      color: var(--text-secondary);
+      max-width: 740px;
+      line-height: 1.65;
+      margin-bottom: 36px;
     }
 
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 8px;
-      padding: 24px;
+    .hero-pillars {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
     }
 
-    .card-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-bottom: 8px;
+    /* Standard Sections */
+    section {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 72px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
       display: block;
     }
 
+    h2 {
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Architecture Pillars Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin-top: 36px;
+    }
+
+    .card {
+      padding-top: 20px;
+      border-top: 1px solid var(--text-primary);
+    }
+
     .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--text-primary);
     }
 
     .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 0;
     }
 
-    .principal-box {
-      background-color: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 24px;
+    /* Governance Box */
+    .governance-note {
+      background: var(--surface);
+      border-left: 2px solid var(--text-primary);
+      padding: 24px 28px;
+      margin-top: 36px;
     }
 
-    .principal-box h3 {
-      font-size: 1.15rem;
+    .governance-note p {
+      font-size: 15px;
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+
+    /* Responsive Video Wrapper */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      margin-top: 28px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Institutional Briefs (Insights) */
+    .brief-item {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brief-item:first-of-type {
+      padding-top: 8px;
+    }
+
+    .brief-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .brief-meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .brief-title {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .brief-summary {
+      font-size: 15.5px;
+      margin-bottom: 0;
+    }
+
+    /* Private Briefing Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
       margin-bottom: 6px;
     }
 
-    .principal-role {
-      color: var(--accent);
-      font-size: 0.9rem;
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: "Georgia", serif;
+      font-size: 15px;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--text-primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
       font-weight: 600;
-      margin-bottom: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .principal-box p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      padding: 36px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links a {
+    button:hover {
+      background: #ffffff;
       color: var(--accent);
-      text-decoration: none;
-      margin-right: 16px;
     }
 
-    .footer-links a:hover {
+    .direct-channels {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .direct-channels a {
+      color: var(--text-primary);
       text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      header {
+        padding: 64px 24px 52px;
+      }
+      section {
+        padding: 52px 24px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav">
-      <a href="/" class="brand">Peacemedia <span>Software Systems</span></a>
-      <span class="status-pill">SYSTEMS ARCHITECTURE // ZERO-TRUST</span>
+  <!-- Top Navigation -->
+  <nav>
+    <a href="#" class="brand">Peacemedia Software Systems</a>
+    <div class="nav-links">
+      <a href="#mandate">Mandate</a>
+      <a href="#briefing">Briefing</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Contact</a>
     </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="eyebrow">Peace Chibueze &mdash; Principal Systems Architect &amp; Founder</div>
+    <h1>Deterministic Infrastructure &amp; Zero-Trust Systems Architecture for High-Consequence Operations.</h1>
+    <p class="hero-sub">
+      We engineer air-gapped governance enclaves, cryptographic audit ledgers, and latency-free operational engines for single-family offices, private aviation operators, and regulated enterprises where data leakage or system downtime carries unacceptable financial and reputational exposure.
+    </p>
+    <div class="hero-pillars">Deterministic &bull; Offline-First &bull; Zero-Trust Custody</div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="eyebrow">Deterministic Enterprise Infrastructure</div>
-      <h1>Zero-Trust Middleware &amp; Offline-First Systems Architecture</h1>
-      <p class="lead">
-        Peacemedia Software Systems engineers mathematically deterministic execution layers, air-gapped Progressive Web Apps, and cryptographic governance gateways for aviation, regulated enterprises, and mission-critical operations.
-      </p>
-      <div class="cta-group">
-        <a href="mailto:peace@peacemediasystems.com?subject=Architecture%20%26%20Systems%20Inquiry" class="btn btn-primary">Initiate Technical Brief</a>
-        <a href="#capabilities" class="btn btn-secondary">Explore Architecture</a>
-      </div>
-    </section>
+  <!-- About & Positioning -->
+  <section id="mandate">
+    <span class="section-label">01 / Mandate &amp; Philosophy</span>
+    <h2>Eliminating Structural Fragility in Critical Workflows</h2>
+    <p>
+      Conventional enterprise software relies on fragile cloud dependencies, opaque third-party telemetry, and probabilistic automation. For principals managing complex capital structures, cross-border aviation logistics, or regulated data estates, external SaaS sprawl introduces silent counterparty and custody risk.
+    </p>
+    <p>
+      Peacemedia Software Systems replaces multi-vendor operational bottlenecks with self-contained, rule-based architectures—engineered for mathematical certainty, local data sovereignty, and rapid deployment without consultative bloat.
+    </p>
 
-    <section id="capabilities" class="section">
-      <h2 class="section-title">Core Architectural Pillars</h2>
-      <div class="grid">
-        <div class="card">
-          <span class="card-tag">01 // GOVERNANCE &amp; ENCLAVES</span>
-          <h3>AI Governance Compliance Cage</h3>
-          <p>Stateless, zero-trust middleware that sanitizes LLM prompts, enforces deterministic JSON schemas, and writes tamper-evident cryptographic audit trails in SQLCipher.</p>
-        </div>
-        <div class="card">
-          <span class="card-tag">02 // EDGE &amp; AVIATION OPS</span>
-          <h3>Offline-First Operational PWAs</h3>
-          <p>Local-custody browser applications built with IndexedDB and cryptographic token verification—eliminating cloud latency, external API exposure, and connectivity failure.</p>
-        </div>
-        <div class="card">
-          <span class="card-tag">03 // DATA &amp; INTEGRATION</span>
-          <h3>DB Triage &amp; Integration Gateways</h3>
-          <p>Lock-isolation engines and Ed25519 human-approval gateways bridging autonomous workflows with legacy ERP, financial, and cloud infrastructure.</p>
-        </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Family Office Control Stacks</h3>
+        <p>Local-custody governance ledgers, deterministic multi-jurisdictional tax and compliance reconciliation, and air-gapped principal reporting free from external cloud exposure.</p>
       </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Leadership &amp; Practice</h2>
-      <div class="principal-box">
-        <h3>Peace Chibueze</h3>
-        <div class="principal-role">Principal Systems Architect &amp; Founder — Peacemedia Software Systems</div>
-        <p>
-          Specializing in first-principles bottleneck elimination, data sovereignty, and deterministic rule-based systems across aviation operations, financial compliance, and enterprise cloud security.
-        </p>
+      <div class="card">
+        <h3>Private Aviation &amp; Charter Ops</h3>
+        <p>Settlement reconciliation engines, empty-leg routing economics, SIFL tax compliance, and offline-capable crew and tarmac verification systems built for Part 135 and executive flight departments.</p>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 Peacemedia Software Systems. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="mailto:peace@peacemediasystems.com">peace@peacemediasystems.com</a>
-        <a href="mailto:peacemedia.ai.bizleads@gmail.com">peacemedia.ai.bizleads@gmail.com</a>
+      <div class="card">
+        <h3>Zero-Trust AI &amp; Database Isolation</h3>
+        <p>Stateless governance middleware that sanitizes prompts, enforces strict schema boundaries, and isolates database lock contention before legacy ERPs or sensitive records are touched.</p>
       </div>
     </div>
+
+    <div class="governance-note">
+      <p>
+        <strong>Governance &amp; Discretion Protocol:</strong> Client engagements are strictly capped to preserve principal-level execution. All architectural reviews are conducted under bilateral non-disclosure agreements, with zero client telemetry retained on external infrastructure.
+      </p>
+    </div>
+  </section>
+
+  <!-- Intro Briefing Video -->
+  <section id="briefing">
+    <span class="section-label">02 / Executive Briefing</span>
+    <h2>Architectural Overview</h2>
+    <p>
+      A concise overview of how deterministic, local-first software architecture eliminates capital leakage, settlement friction, and third-party data custody risks.
+    </p>
+    <div class="video-wrapper">
+      <!-- Replace YOUR_VIDEO_EMBED_URL with your unlisted YouTube or Vimeo embed link, e.g., https://www.youtube.com/embed/VIDEO_ID -->
+      <iframe src="YOUR_VIDEO_EMBED_URL" title="Peacemedia Software Systems Executive Briefing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="video-caption">Private briefing recording &mdash; Peacemedia Software Systems.</div>
+  </section>
+
+  <!-- Institutional Insights -->
+  <section id="insights">
+    <span class="section-label">03 / Institutional Briefs</span>
+    <h2>Selected Architectural Notes</h2>
+
+    <div class="brief-item">
+      <div class="brief-meta">Brief 01 &bull; Principal Custody &amp; Governance</div>
+      <div class="brief-title">The Hidden Counterparty Risk in Cloud-Dependent Family Office Stacks</div>
+      <p class="brief-summary">
+        Why aggregating sensitive trust, aviation, and treasury records across multi-tenant SaaS portals creates avoidable jurisdictional and breach exposure—and how local-custody control stacks restore unilateral data sovereignty.
+      </p>
+    </div>
+
+    <div class="brief-item">
+      <div class="brief-meta">Brief 02 &bull; Aviation Settlement &amp; Compliance</div>
+      <div class="brief-title">Three Architectural Bottlenecks Draining Margin in Charter &amp; Flight Operations</div>
+      <p class="brief-summary">
+        Addressing manual settlement delays, unverified repositioning legs, and fragmented Part 5 Safety Management System (SMS) audit trails through deterministic, offline-capable operational ledgers.
+      </p>
+    </div>
+
+    <div class="brief-item">
+      <div class="brief-meta">Brief 03 &bull; Enterprise Infrastructure</div>
+      <div class="brief-title">Enforcing Deterministic Guardrails Between AI Agents and Legacy Core Systems</div>
+      <p class="brief-summary">
+        How stateless validation enclaves, cryptographic hash-chained audit logs, and Ed25519 human-approval gates prevent probabilistic model drift from corrupting production databases.
+      </p>
+    </div>
+
+    <div class="brief-item">
+      <div class="brief-meta">Brief 04 &bull; Database Resilience</div>
+      <div class="brief-title">Zero-Downtime Lock Isolation Under High-Concurrency Settlement Loads</div>
+      <p class="brief-summary">
+        Diagnosing silent database contention and cascade timeouts before they halt mission-critical financial clearing or dispatch pipelines.
+      </p>
+    </div>
+  </section>
+
+  <!-- Secure Private Discussion Request -->
+  <section id="contact" style="border-bottom: none;">
+    <span class="section-label">04 / Private Engagement</span>
+    <h2>Request a Confidential Briefing</h2>
+    <p>
+      Direct inquiries are reviewed personally by the Principal Systems Architect. Please indicate the operational domain and mandate scope below.
+    </p>
+
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="form-grid">
+        <div>
+          <label for="name">Principal / Representative Name</label>
+          <input type="text" id="name" name="name" placeholder="Full Name" required>
+        </div>
+        <div>
+          <label for="organization">Family Office / Enterprise</label>
+          <input type="text" id="organization" name="organization" placeholder="Entity or Office Name" required>
+        </div>
+        <div>
+          <label for="title">Role / Capacity</label>
+          <input type="text" id="title" name="title" placeholder="Principal, Managing Director, General Counsel" required>
+        </div>
+        <div>
+          <label for="email">Institutional Email</label>
+          <input type="email" id="email" name="email" placeholder="name@domain.com" required>
+        </div>
+        <div class="form-full">
+          <label for="mandate_area">Primary Mandate Area</label>
+          <select id="mandate_area" name="mandate_area" required>
+            <option value="" disabled selected>Select architectural scope...</option>
+            <option value="Family Office Control Stack">Family Office Control Stack &amp; Data Sovereignty</option>
+            <option value="Private Aviation Systems">Private Aviation &amp; Charter Settlement Systems</option>
+            <option value="Zero-Trust AI & Enterprise Governance">Zero-Trust AI Governance &amp; Legacy Integration</option>
+            <option value="Database Triage & Resilience">Database Lock Isolation &amp; Performance Triage</option>
+            <option value="Bespoke Principal Architecture">Bespoke Principal Systems Architecture</option>
+          </select>
+        </div>
+        <div class="form-full">
+          <label for="notes">Operational Context (Optional &mdash; Do Not Include Confidential Credentials)</label>
+          <textarea id="notes" name="notes" placeholder="Brief summary of structural bottleneck, timeline, or jurisdiction..."></textarea>
+        </div>
+        <div class="form-full">
+          <button type="submit">Request Private Discussion</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="direct-channels">
+      <strong>Direct Encrypted / Executive Correspondence:</strong><br>
+      Principal Desk: <a href="mailto:peace@peacemediasystems.com">peace@peacemediasystems.com</a> &nbsp;|&nbsp;
+      Institutional Inquiries: <a href="mailto:peacemedia.ai.bizleads@gmail.com">peacemedia.ai.bizleads@gmail.com</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>&copy; 2026 Peacemedia Software Systems. All rights reserved.</div>
+    <div>Peace Chibueze &mdash; Principal Systems Architect</div>
   </footer>
 
 </body>
