@@ -204,10 +204,15 @@
       gap: 0.65rem;
       margin-top: 0.75rem;
     }
-    .desk-list a {
+    .desk-link {
       color: #f2d16b;
       text-decoration: underline;
       text-underline-offset: 3px;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
     }
 
     footer {
@@ -238,8 +243,8 @@
         <p>Principal systems architecture, offline-first resilience, and high-trust operational infrastructure for enterprise, aviation, and family office mandates.</p>
         <div class="btn-row">
           <a href="#diagnostic" class="btn btn-gold">Run Exposure Diagnostic</a>
-          <a href="https://wa.me/2347045981611?text=Hello%20Peace%2C%20reaching%20out%20from%20PeaceMedia." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp Desk</a>
-          <a href="mailto:peacemedia.ai.bizleads@gmail.com?subject=Executive%20Briefing%20%E2%80%94%20PeaceMedia" class="btn btn-outline">Email Desk</a>
+          <button type="button" onclick="openDeskChannel('wa', 'Hello Peace, reaching out from PeaceMedia.')" class="btn btn-wa">WhatsApp Desk</button>
+          <button type="button" onclick="openDeskChannel('email', 'Executive Briefing \u2014 PeaceMedia', '')" class="btn btn-outline">Email Desk</button>
           <a href="https://github.com/peacemedia-software-systems/" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
         </div>
       </div>
@@ -278,8 +283,8 @@
 
       <div class="btn-row">
         <button type="button" class="btn btn-outline" onclick="copySummary()">Copy Summary</button>
-        <a id="email_send" class="btn btn-gold" href="mailto:peacemedia.ai.bizleads@gmail.com?subject=Executive%20Briefing%20Request%20%E2%80%94%20PeaceMedia">Send via Email</a>
-        <a id="wa_send" class="btn btn-wa" href="https://wa.me/2347045981611?text=Hello%20Peace%2C%20requesting%20a%20private%20briefing." target="_blank" rel="noopener">Send via WhatsApp</a>
+        <button type="button" class="btn btn-gold" onclick="sendDiagnostic('email')">Send via Email</button>
+        <button type="button" class="btn btn-wa" onclick="sendDiagnostic('wa')">Send via WhatsApp</button>
       </div>
     </div>
   </section>
@@ -289,26 +294,67 @@
       <h2>Direct Executive Desk</h2>
       <p class="muted">No web forms. Principals, chiefs of staff, and operational leads can connect directly through either channel below:</p>
       <ul class="desk-list">
-        <li><strong>Email:</strong> <a href="mailto:peacemedia.ai.bizleads@gmail.com?subject=Private%20Briefing%20%E2%80%94%20PeaceMedia">peacemedia.ai.bizleads@gmail.com</a></li>
-        <li><strong>WhatsApp:</strong> <a href="https://wa.me/2347045981611?text=Hello%20Peace%2C%20connecting%20from%20the%20Executive%20Desk." target="_blank" rel="noopener">+234 704 598 1611</a></li>
+        <li><strong>Email:</strong> <button type="button" class="desk-link" data-reveal="email" onclick="revealContact(this, 'email')">Click to reveal &amp; email desk</button></li>
+        <li><strong>WhatsApp:</strong> <button type="button" class="desk-link" data-reveal="wa" onclick="revealContact(this, 'wa')">Click to reveal &amp; message desk</button></li>
       </ul>
       <div class="btn-row">
-        <a class="btn btn-gold" href="mailto:peacemedia.ai.bizleads@gmail.com?subject=Private%20Briefing%20Request%20%E2%80%94%20PeaceMedia&body=Entity%20%2F%20Role%3A%0AMandate%20%2F%20Bottleneck%3A%0ATimeline%3A">Open Pre-Filled Email</a>
-        <a class="btn btn-wa" href="https://wa.me/2347045981611?text=Hello%20Peace%2C%20I%20would%20like%20to%20discuss%20a%20mandate%20or%20architecture%20review." target="_blank" rel="noopener">Message +2347045981611</a>
+        <button type="button" class="btn btn-gold" onclick="openDeskChannel('email', 'Private Briefing Request \u2014 PeaceMedia', 'Entity / Role:\nMandate / Bottleneck:\nTimeline:')">Open Pre-Filled Email</button>
+        <button type="button" class="btn btn-wa" onclick="openDeskChannel('wa', 'Hello Peace, I would like to discuss a mandate or architecture review.')">Message Executive Desk</button>
       </div>
     </div>
   </section>
 
-  <footer>
-    PeaceMedia Software Systems &bull; peacemedia.ai.bizleads@gmail.com &bull; +2347045981611
+  <footer id="site-footer">
+    PeaceMedia Software Systems
   </footer>
 
   <script>
+    // Obfuscated contact assembly (reversed segments)
+    const _eParts = ['moc.liamg', '@', 'sdaelzib.ia.aidemecaep'];
+    const _wDigits = ['11618954074', '32'];
+
+    function getDeskEmail() {
+      return _eParts.map(s => s.split('').reverse().join('')).reverse().join('');
+    }
+
+    function getDeskWa() {
+      return _wDigits.map(s => s.split('').reverse().join('')).reverse().join('');
+    }
+
+    function formatDisplayPhone(digits) {
+      return '+' + digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6, 9) + ' ' + digits.slice(9);
+    }
+
+    function openDeskChannel(channel, subjectOrText, bodyText = '') {
+      if (channel === 'email') {
+        const addr = getDeskEmail();
+        const q = [`subject=${encodeURIComponent(subjectOrText)}`];
+        if (bodyText) q.push(`body=${encodeURIComponent(bodyText)}`);
+        window.location.href = `mailto:${addr}?${q.join('&')}`;
+      } else {
+        const phone = getDeskWa();
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(subjectOrText)}`;
+        window.open(url, '_blank', 'noopener');
+      }
+    }
+
+    function revealContact(btn, channel) {
+      if (channel === 'email') {
+        const addr = getDeskEmail();
+        btn.textContent = addr;
+        btn.onclick = () => openDeskChannel('email', 'Private Briefing \u2014 PeaceMedia', '');
+      } else {
+        const digits = getDeskWa();
+        btn.textContent = formatDisplayPhone(digits);
+        btn.onclick = () => openDeskChannel('wa', 'Hello Peace, connecting from the Executive Desk.');
+      }
+    }
+
     function fmtUSD(n) {
       return '$' + Math.round(n).toLocaleString('en-US');
     }
 
-    function updateDiagnostic() {
+    function getDiagnosticState() {
       const vol = parseFloat(document.getElementById('volume').value) || 0;
       const leak = parseFloat(document.getElementById('leakage').value) || 0;
       const inc = parseFloat(document.getElementById('incidents').value) || 0;
@@ -316,8 +362,6 @@
 
       const total = (vol * (leak / 100)) + (inc * 4 * cost);
       const formatted = fmtUSD(total);
-      document.getElementById('annual_loss').textContent = formatted;
-
       const plainText =
         `PeaceMedia Diagnostic Summary\n` +
         `Annual Volume: ${fmtUSD(vol)}\n` +
@@ -325,21 +369,39 @@
         `Quarterly Exceptions: ${inc} @ ${fmtUSD(cost)}\n` +
         `Estimated Annual Exposure: ${formatted}`;
 
-      document.getElementById('email_send').href =
-        `mailto:peacemedia.ai.bizleads@gmail.com?subject=${encodeURIComponent('Briefing Request — ' + formatted + ' Exposure')}&body=${encodeURIComponent(plainText + '\n\nRequesting a private briefing.')}`;
-      document.getElementById('wa_send').href =
-        `https://wa.me/2347045981611?text=${encodeURIComponent(plainText + '\n\nRequesting a private briefing.')}`;
+      return { formatted, plainText };
+    }
+
+    function updateDiagnostic() {
+      const { formatted } = getDiagnosticState();
+      document.getElementById('annual_loss').textContent = formatted;
+    }
+
+    function sendDiagnostic(channel) {
+      const { formatted, plainText } = getDiagnosticState();
+      if (channel === 'email') {
+        openDeskChannel(
+          'email',
+          `Briefing Request \u2014 ${formatted} Exposure`,
+          `${plainText}\n\nRequesting a private briefing.`
+        );
+      } else {
+        openDeskChannel('wa', `${plainText}\n\nRequesting a private briefing.`);
+      }
     }
 
     function copySummary() {
-      const total = document.getElementById('annual_loss').textContent;
-      const text = `PeaceMedia Diagnostic — Estimated Annual Exposure: ${total} | Email: peacemedia.ai.bizleads@gmail.com | WhatsApp: +2347045981611`;
+      const { formatted } = getDiagnosticState();
+      const text = `PeaceMedia Diagnostic \u2014 Estimated Annual Exposure: ${formatted} | Desk: ${getDeskEmail()} | WA: +${getDeskWa()}`;
       navigator.clipboard.writeText(text).then(() => {
         document.getElementById('status_msg').textContent = 'Summary copied to clipboard.';
       }).catch(() => {
         document.getElementById('status_msg').textContent = text;
       });
     }
+
+    document.getElementById('site-footer').textContent =
+      `PeaceMedia Software Systems \u2022 ${getDeskEmail()} \u2022 +${getDeskWa()}`;
 
     ['volume', 'leakage', 'incidents', 'cost_per_inc'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateDiagnostic);
