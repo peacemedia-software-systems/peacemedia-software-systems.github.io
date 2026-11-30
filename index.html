@@ -412,7 +412,7 @@
       margin-bottom: 1.5rem;
     }
 
-    /* Deterministic Verification Telemetry Monitor (Ready for MP4 or Live Feed) */
+    /* Deterministic Verification Telemetry Monitor */
     .telemetry-viewport {
       background-color: #060D18;
       border: 1px solid var(--navy-border);
@@ -466,8 +466,15 @@
       text-align: center;
     }
 
+    .proof-footer-line a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
     /* ==========================================================================
-       SECTION 4: THE DIAGNOSIS — 8-QUESTION CALCULATOR (#F8F7F2)
+       SECTION 4: THE DIAGNOSIS — CALCULATOR + 8 ANSWERS (#F8F7F2)
        ========================================================================== */
     .diagnosis-section {
       background-color: var(--alabaster);
@@ -487,7 +494,7 @@
     .section-sub-dark {
       color: var(--ink-muted);
       font-size: 0.98rem;
-      max-width: 640px;
+      max-width: 680px;
     }
 
     .calculator-shell {
@@ -604,6 +611,7 @@
       display: flex;
       align-items: baseline;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .score-number {
@@ -638,7 +646,7 @@
       gap: 1.25rem;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 860px) {
       .scorecard-mandate-cta {
         flex-direction: row;
         align-items: center;
@@ -650,6 +658,75 @@
       font-family: var(--font-serif);
       font-size: 1.35rem;
       color: var(--ink-light);
+    }
+
+    /* 8 Diagnostic Answers — Architectural Benchmark Reference Block */
+    .benchmark-block {
+      margin-top: 3rem;
+      background-color: var(--alabaster-card);
+      border: 1px solid var(--alabaster-border);
+      border-top: 3px solid var(--navy);
+      padding: 2rem 1.5rem;
+      border-radius: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .benchmark-block {
+        padding: 2.75rem;
+      }
+    }
+
+    .benchmark-header {
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--alabaster-border);
+    }
+
+    .benchmark-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      color: var(--navy);
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .benchmark-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .benchmark-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    .benchmark-item {
+      padding: 1.25rem;
+      background-color: var(--alabaster);
+      border: 1px solid var(--alabaster-border);
+      border-left: 2px solid var(--gold);
+      border-radius: 2px;
+    }
+
+    .benchmark-q {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .benchmark-a {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .benchmark-a strong {
+      color: var(--navy);
+      font-weight: 600;
     }
 
     /* ==========================================================================
@@ -730,6 +807,12 @@
       margin-top: 0.2rem;
     }
 
+    .mandate-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
     /* ==========================================================================
        SECTION 6: ABOUT THE PRINCIPAL & ANTI-SPAM CONTACT (#F8F7F2)
        ========================================================================== */
@@ -753,10 +836,11 @@
       }
     }
 
+    /* Clean Swiss Editorial Portrait Frame — No Name/Company Text Overlay */
     .portrait-frame {
       background-color: var(--navy);
-      border: 1px solid var(--alabaster-border);
-      padding: 0.75rem;
+      border: 1px solid var(--gold);
+      padding: 0.65rem;
       border-radius: 2px;
       max-width: 320px;
     }
@@ -778,15 +862,6 @@
       object-fit: cover;
       object-position: center top;
       display: block;
-    }
-
-    .portrait-caption {
-      padding-top: 0.75rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-align: center;
     }
 
     .principal-name {
@@ -891,111 +966,6 @@
         align-items: center;
       }
     }
-
-    /* ==========================================================================
-       CONFIDENTIAL ENQUIRY MODAL
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(6, 13, 24, 0.84);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      background-color: var(--alabaster);
-      color: var(--navy);
-      width: 100%;
-      max-width: 580px;
-      border: 1px solid var(--gold);
-      padding: 2rem;
-      border-radius: 2px;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--alabaster-border);
-      margin-bottom: 1.5rem;
-    }
-
-    .modal-close {
-      background: transparent;
-      border: 1px solid var(--alabaster-border);
-      color: var(--navy);
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-
-    .form-group {
-      margin-bottom: 1.15rem;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--navy);
-      margin-bottom: 0.4rem;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      border: 1px solid var(--alabaster-border);
-      background-color: #FFFFFF;
-      color: var(--navy);
-      border-radius: 2px;
-    }
-
-    .form-control:focus {
-      outline: 1px solid var(--navy);
-      border-color: var(--navy);
-    }
-
-    .dispatch-box {
-      background-color: var(--navy);
-      color: var(--ink-light);
-      padding: 1.25rem;
-      margin-top: 1.25rem;
-      font-size: 0.82rem;
-      border-radius: 2px;
-      display: none;
-    }
-
-    .dispatch-box.visible {
-      display: block;
-    }
-
-    .dispatch-preview {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
-      background-color: #060D18;
-      padding: 0.85rem;
-      margin: 0.85rem 0;
-      color: var(--gold);
-      white-space: pre-wrap;
-      border: 1px solid var(--navy-border);
-    }
   </style>
 </head>
 <body>
@@ -1017,7 +987,7 @@
         <a href="#principal">Principal</a>
       </nav>
 
-      <button type="button" class="btn btn-outline-gold btn-sm" onclick="openEnquiryModal('Confidential Briefing')">
+      <button type="button" class="btn btn-outline-gold btn-sm" onclick="dispatchWhatsApp('Confidential Principal Briefing')">
         Confidential Enquiries
       </button>
     </div>
@@ -1042,7 +1012,7 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-gold" onclick="openEnquiryModal('01. 3-Day Architectural Audit ($2,300 Fixed)')">
+          <button type="button" class="btn btn-gold" onclick="dispatchWhatsApp('01. 3-Day Architectural Audit ($2,300 Fixed)')">
             Book 3-Day Audit — $2,300
           </button>
           <a href="#proof" class="btn btn-outline-gold" onclick="triggerStealTheBoxHighlight()">
@@ -1061,7 +1031,7 @@
           </div>
           <div>
             <div class="meta-item-label">Engagement Protocol</div>
-            <div class="meta-item-val">Strict NDA &amp; Confidential Mandate</div>
+            <div class="meta-item-val">Zero-Form Direct Principal Dispatch</div>
           </div>
         </div>
       </div>
@@ -1178,26 +1148,27 @@
         </div>
 
         <p class="proof-footer-line">
-          Full demo on GitHub. Live proof above. No slides.
+          <a role="button" tabindex="0" onclick="openGithubChannel()" onkeydown="if(event.key==='Enter')openGithubChannel()">Full demo on GitHub (peacemedia-software-systems).</a> Live proof above. No slides.
         </p>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 4: THE DIAGNOSIS — EMBEDDED 8-QUESTION CALCULATOR
+         SECTION 4: THE DIAGNOSIS — INTERACTIVE CALCULATOR + 8 BENCHMARK ANSWERS
          ====================================================================== -->
     <section id="diagnosis" class="diagnosis-section" aria-labelledby="diagnosis-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" style="color: #8A6F48;">Operational Risk Assessment</span>
+          <span class="eyebrow" style="color: #8A6F48;">Operational Risk &amp; Compliance Assessment</span>
           <h2 id="diagnosis-heading" class="section-title-dark">
             Where Do You Stand? — 2-Minute Diagnosis
           </h2>
           <p class="section-sub-dark">
-            Answer 8 diagnostic questions on key custody, offline continuity, and deterministic fail-safes.
+            Evaluate your infrastructure across 8 deterministic controls below, or review the complete 8 Architectural Benchmark Answers published directly underneath.
           </p>
         </div>
 
+        <!-- Interactive Diagnostic Compliance & Sovereignty Calculator -->
         <div class="calculator-shell">
           <div id="diagnostic-questions-list"></div>
 
@@ -1206,7 +1177,7 @@
             <div class="scorecard-top">
               <div>
                 <div class="eyebrow" style="color: var(--gold); margin-bottom: 0.5rem;">
-                  Preliminary Sovereignty Index
+                  Preliminary Sovereignty &amp; Compliance Index
                 </div>
                 <div class="score-readout">
                   <span id="score-value" class="score-number">50%</span>
@@ -1215,10 +1186,10 @@
               </div>
               <div style="text-align: left; max-width: 340px;">
                 <div style="font-size: 0.78rem; color: var(--ink-light-muted);">
-                  Answered: <strong id="answered-count" style="color: var(--ink-light);">8 / 8</strong> diagnostic controls
+                  Controls Evaluated: <strong id="answered-count" style="color: var(--ink-light);">8 / 8</strong> deterministic checks
                 </div>
                 <div style="font-size: 0.78rem; color: var(--ink-light-muted); margin-top: 0.25rem;">
-                  Critical Custody Gaps: <strong id="gap-count" style="color: var(--gold);">4 identified</strong>
+                  Critical Custody Gaps: <strong id="gap-count" style="color: var(--gold);">4 controls unverified</strong>
                 </div>
               </div>
             </div>
@@ -1231,10 +1202,94 @@
               <p class="self-reported-note">
                 Self-reported score. For real proof on YOUR system — Book 3-Day Audit.
               </p>
-              <button type="button" class="btn btn-gold" onclick="openEnquiryModal('01. 3-Day Architectural Audit ($2,300 Fixed)', true)">
-                Book 3-Day Audit — $2,300
-              </button>
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold" onclick="dispatchWhatsApp('01. 3-Day Architectural Audit ($2,300 Fixed)', true)">
+                  Book Audit via WhatsApp — $2,300
+                </button>
+                <button type="button" class="btn btn-outline-gold" onclick="dispatchEmail('01. 3-Day Architectural Audit ($2,300 Fixed)', true)">
+                  Book Audit via Email
+                </button>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- 8 Diagnostic Answers — Architectural Benchmark Reference Block -->
+        <div class="benchmark-block" aria-labelledby="benchmark-heading">
+          <div class="benchmark-header">
+            <span class="eyebrow" style="color: #8A6F48;">Zero-Form Disclosure &nbsp;|&nbsp; Complete Architectural Standard</span>
+            <h3 id="benchmark-heading" class="benchmark-title">
+              8 Diagnostic Answers — Architectural Benchmark
+            </h3>
+            <p class="section-sub-dark">
+              No gatekeeping forms required. Below are the exact 8 Peacemedia Software Systems architectural answers required to pass a sovereign UHNW or Fortune 500 audit.
+            </p>
+          </div>
+
+          <div class="benchmark-grid">
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 01 of 08 &nbsp;|&nbsp; Key Custody</div>
+              <h4 class="benchmark-q">1. Who holds the master decryption keys to your vault?</h4>
+              <p class="benchmark-a">
+                <strong>The Principal Alone (Strict BYOK):</strong> Keys are generated and sealed inside client-owned hardware security modules (YubiHSM2 / PKCS#11). Peacemedia holds zero key material and mathematically cannot decrypt client state.
+              </p>
+            </article>
+
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 02 of 08 &nbsp;|&nbsp; Air-Gap Continuity</div>
+              <h4 class="benchmark-q">2. What happens during a 72-hour fiber, Starlink, and cellular blackout?</h4>
+              <p class="benchmark-a">
+                <strong>100% Uninterrupted Local Execution:</strong> Every ledger mutation, policy verification, and vault lookup runs deterministically on local air-gapped silicon with zero external DNS, license server, or cloud calls.
+              </p>
+            </article>
+
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 03 of 08 &nbsp;|&nbsp; Mains Power Severance</div>
+              <h4 class="benchmark-q">3. Does a sudden grid and UPS cut corrupt in-flight transactions?</h4>
+              <p class="benchmark-a">
+                <strong>Zero Data Loss (CRC64 Write-Ahead Journal):</strong> Every transaction is fsync-committed to an append-only cryptographic journal prior to acknowledgment. On cold reboot, all 32+ queued operations replay atomically with zero loss.
+              </p>
+            </article>
+
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 04 of 08 &nbsp;|&nbsp; Physical Media Theft</div>
+              <h4 class="benchmark-q">4. What if an attacker physically steals the server NVMe SSD?</h4>
+              <p class="benchmark-a">
+                <strong>High-Entropy Cryptographic Gibberish:</strong> At-rest volumes use full-disk AES-256-GCM / XTS hardware-bound encryption. Mounted forensically without the physical hardware token, raw sectors yield Shannon entropy 7.999/8.000—zero readable bytes.
+              </p>
+            </article>
+
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 05 of 08 &nbsp;|&nbsp; Data &amp; AI Isolation</div>
+              <h4 class="benchmark-q">5. Is client data ever transmitted to external AI models or telemetry endpoints?</h4>
+              <p class="benchmark-a">
+                <strong>Zero Egress &amp; Zero Model Training:</strong> Outbound telemetry is stripped at the kernel firewall level. Your ledgers, flight manifests, and legal instruments are never sold, shared, or used to train external models.
+              </p>
+            </article>
+
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 06 of 08 &nbsp;|&nbsp; Deterministic Guardrails</div>
+              <h4 class="benchmark-q">6. How are high-value disbursements and insider overrides blocked?</h4>
+              <p class="benchmark-a">
+                <strong>1,874-Threat Deterministic Rule Engine:</strong> Policy enforcement occurs below the UI layer via Ed25519 multi-principal hardware signatures. Even a compromised root OS administrator cannot bypass threshold rules without hardware co-signing.
+              </p>
+            </article>
+
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 07 of 08 &nbsp;|&nbsp; Tamper Evidence</div>
+              <h4 class="benchmark-q">7. Can internal IT staff silently edit or purge historical audit logs?</h4>
+              <p class="benchmark-a">
+                <strong>SHA-3 Hash-Chained Immutable Ledger:</strong> Every audit event embeds the cryptographic digest of the preceding record. Any single-bit alteration immediately breaks chain verification during compliance inspection.
+              </p>
+            </article>
+
+            <article class="benchmark-item">
+              <div class="diag-q-num">Answer 08 of 08 &nbsp;|&nbsp; Year-End Readiness</div>
+              <h4 class="benchmark-q">8. How are Year-End fiduciary and regulatory reconciliations generated?</h4>
+              <p class="benchmark-a">
+                <strong>Self-Contained Offline Audit Bundles:</strong> The enclave compiles cryptographically signed Year-End trial balances, custody proofs, and verifiable audit archives offline—ready for fiduciary or regulatory review in minutes.
+              </p>
+            </article>
           </div>
         </div>
       </div>
@@ -1249,7 +1304,7 @@
           <span class="eyebrow" style="color: var(--gold);">Private Advisory Mandates</span>
           <h2 id="mandates-heading" class="section-title-light">Engagement Mandates</h2>
           <p class="section-sub-light">
-            Fixed scope. Fixed fee. Discreet execution without open-ended consulting retainers.
+            Fixed scope. Fixed fee. Discreet execution without open-ended consulting retainers or intake forms.
           </p>
         </div>
 
@@ -1269,9 +1324,14 @@
                 <div class="mandate-price">$2,300</div>
                 <div class="mandate-terms">Fixed Fee &nbsp;|&nbsp; 72-Hour Turnaround</div>
               </div>
-              <button type="button" class="btn btn-gold" style="width: 100%;" onclick="openEnquiryModal('01. 3-Day Architectural Audit ($2,300 Fixed)')">
-                Commission 3-Day Audit
-              </button>
+              <div class="mandate-cta-stack">
+                <button type="button" class="btn btn-gold" style="width: 100%;" onclick="dispatchWhatsApp('01. 3-Day Architectural Audit ($2,300 Fixed)')">
+                  Commission via WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline-gold btn-sm" style="width: 100%;" onclick="dispatchEmail('01. 3-Day Architectural Audit ($2,300 Fixed)')">
+                  Commission via Email
+                </button>
+              </div>
             </div>
           </article>
 
@@ -1290,9 +1350,14 @@
                 <div class="mandate-price">$15,000</div>
                 <div class="mandate-terms">Fixed Fee &nbsp;|&nbsp; Turnkey Sovereign Delivery</div>
               </div>
-              <button type="button" class="btn btn-outline-gold" style="width: 100%;" onclick="openEnquiryModal('02. Sovereign Enclave Build ($15,000 Fixed)')">
-                Request Enclave Mandate
-              </button>
+              <div class="mandate-cta-stack">
+                <button type="button" class="btn btn-outline-gold" style="width: 100%;" onclick="dispatchWhatsApp('02. Sovereign Enclave Build ($15,000 Fixed)')">
+                  Request via WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline-gold btn-sm" style="width: 100%;" onclick="dispatchEmail('02. Sovereign Enclave Build ($15,000 Fixed)')">
+                  Request via Email
+                </button>
+              </div>
             </div>
           </article>
 
@@ -1311,9 +1376,14 @@
                 <div class="mandate-price">By Application</div>
                 <div class="mandate-terms">Limited Principal Slots &nbsp;|&nbsp; Annual</div>
               </div>
-              <button type="button" class="btn btn-outline-gold" style="width: 100%;" onclick="openEnquiryModal('03. Principal Retainer (By Application)')">
-                Apply for Retainer
-              </button>
+              <div class="mandate-cta-stack">
+                <button type="button" class="btn btn-outline-gold" style="width: 100%;" onclick="dispatchWhatsApp('03. Principal Retainer (By Application)')">
+                  Inquire via WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline-gold btn-sm" style="width: 100%;" onclick="dispatchEmail('03. Principal Retainer (By Application)')">
+                  Inquire via Email
+                </button>
+              </div>
             </div>
           </article>
         </div>
@@ -1326,25 +1396,22 @@
     <section id="principal" class="principal-section" aria-labelledby="principal-heading">
       <div class="container">
         <div class="principal-grid">
-          <!-- Principal Portrait Frame -->
+          <!-- Clean Principal Portrait Frame (No Name/Company Overlay on Photo) -->
           <div>
-            <figure class="portrait-frame">
+            <div class="portrait-frame">
               <div class="portrait-img-wrap">
-                <!-- Displays uploaded portrait if colocated or falls back cleanly to dignified monogram plate -->
                 <img
-                  src="e9353929-49e7-4b41-b5be-821b0b442533.jpg"
-                  alt="Peace Chibueze — Principal Architect, Peacemedia Software Systems"
-                  onerror="this.style.display='none'; document.getElementById('monogram-fallback').style.display='flex';"
+                  id="principal-portrait"
+                  src="./my-photo.jpg"
+                  alt="Peace Chibueze"
+                  onerror="handlePortraitFallback(this)"
                 />
                 <div id="monogram-fallback" style="display:none; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; padding:2rem; text-align:center; border: 1px solid rgba(197,168,128,0.35);">
                   <span style="font-family: var(--font-serif); font-size: 3.25rem; color: var(--gold); letter-spacing: 0.12em;">PC</span>
                   <span style="font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light-muted); margin-top: 0.75rem;">Principal Architect</span>
                 </div>
               </div>
-              <figcaption class="portrait-caption">
-                Peace Chibueze &nbsp;|&nbsp; Principal Architect
-              </figcaption>
-            </figure>
+            </div>
           </div>
 
           <!-- Principal Editorial Statement & Anti-Scraper Channels -->
@@ -1366,23 +1433,23 @@
               Port Harcourt, Nigeria — Working globally, by referral.
             </p>
 
-            <!-- Obfuscated Direct Channels (Zero plaintext mailto/tel in DOM for crawlers) -->
+            <!-- Obfuscated Direct Channels (Zero plaintext mailto/tel/wa.me in DOM for crawlers) -->
             <div class="channels-box">
               <div class="channels-label">
                 Verified Principal Channels (Protected Against Automated Harvesters)
               </div>
               <div class="channels-actions">
                 <button type="button" class="btn btn-outline-navy btn-sm" onclick="openGithubChannel()">
-                  GitHub Proof Repository
+                  GitHub (peacemedia-software-systems)
+                </button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="dispatchWhatsApp('Confidential Principal Enquiry')">
+                  Encrypted WhatsApp
                 </button>
                 <button type="button" class="btn btn-outline-navy btn-sm" onclick="revealProtectedChannel('email')">
-                  Reveal Principal Email
+                  Principal Email
                 </button>
                 <button type="button" class="btn btn-outline-navy btn-sm" onclick="revealProtectedChannel('phone')">
-                  Reveal Direct Line
-                </button>
-                <button type="button" class="btn btn-gold btn-sm" onclick="openEnquiryModal('Confidential Briefing')">
-                  Confidential Enquiry
+                  Direct Line / WhatsApp
                 </button>
               </div>
 
@@ -1392,7 +1459,7 @@
                   <button type="button" class="btn btn-outline-navy btn-sm" style="padding: 0.35rem 0.75rem; min-height: 32px;" onclick="copyRevealedValue()">
                     Copy
                   </button>
-                  <a id="revealed-action-link" href="#principal" class="btn btn-gold btn-sm" style="padding: 0.35rem 0.75rem; min-height: 32px;">
+                  <a id="revealed-action-link" href="#principal" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" style="padding: 0.35rem 0.75rem; min-height: 32px;">
                     Open
                   </a>
                 </div>
@@ -1423,81 +1490,6 @@
   </footer>
 
   <!-- ========================================================================
-       CONFIDENTIAL ENQUIRY MODAL (Zero-Storage Client-Side Dispatch)
-       ======================================================================== -->
-  <div id="enquiry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow" style="color: #8A6F48;">By Referral &amp; Approval Only</span>
-          <h3 id="modal-title" class="serif" style="font-size: 1.85rem; color: var(--navy); margin-top: 0.25rem;">
-            Confidential Principal Enquiry
-          </h3>
-        </div>
-        <button type="button" class="modal-close" aria-label="Close modal" onclick="closeEnquiryModal()">
-          &times;
-        </button>
-      </div>
-
-      <form id="enquiry-form" onsubmit="handleEnquiryDispatch(event)">
-        <div class="form-group">
-          <label class="form-label" for="mandate-select">Engagement Mandate</label>
-          <select id="mandate-select" class="form-control">
-            <option value="01. 3-Day Architectural Audit ($2,300 Fixed)">01. 3-Day Architectural Audit ($2,300 Fixed)</option>
-            <option value="02. Sovereign Enclave Build ($15,000 Fixed)">02. Sovereign Enclave Build ($15,000 Fixed)</option>
-            <option value="03. Principal Retainer (By Application)">03. Principal Retainer (By Application)</option>
-            <option value="Confidential Briefing">General Confidential Principal Briefing</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="entity-type">Principal / Entity Classification</label>
-          <select id="entity-type" class="form-control">
-            <option value="Single Family Office / UHNW">Single Family Office / UHNW Principal</option>
-            <option value="Private Aviation / Maritime">Private Aviation / Maritime Operations</option>
-            <option value="Fortune 500 / Enterprise">Fortune 500 / Regulated Enterprise</option>
-            <option value="Legal / Fiduciary Gatekeeper">Legal Counsel / Fiduciary Gatekeeper</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="principal-identity">Principal or Gatekeeper Name &amp; Jurisdiction</label>
-          <input id="principal-identity" type="text" class="form-control" required placeholder="e.g., Managing Partner — Geneva / Lagos" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="brief-scope">Operational Continuity Requirement (Optional)</label>
-          <textarea id="brief-scope" rows="3" class="form-control" placeholder="State critical air-gap, BYOK custody, or Year-End resilience requirement."></textarea>
-        </div>
-
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top: 1.5rem;">
-          <button type="submit" class="btn btn-gold" style="flex:1;">
-            Prepare Confidential Dispatch
-          </button>
-          <button type="button" class="btn btn-outline-navy" onclick="closeEnquiryModal()">
-            Cancel
-          </button>
-        </div>
-      </form>
-
-      <div id="dispatch-box" class="dispatch-box">
-        <div style="color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem;">
-          Zero-Storage Notice: Formatted Locally in Your Browser
-        </div>
-        <pre id="dispatch-preview" class="dispatch-preview"></pre>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold btn-sm" onclick="launchMailDispatch()">
-            Send via Encrypted Email Client
-          </button>
-          <button type="button" class="btn btn-outline-gold btn-sm" onclick="copyDispatchText()">
-            Copy Briefing Text
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
        MINIMAL VANILLA JS — ZERO BLOAT (< 1.5s MOBILE LOAD)
        ======================================================================== -->
   <script>
@@ -1505,13 +1497,45 @@
       "use strict";
 
       /* ----------------------------------------------------------------------
-         1. ANTI-SPAM CRAWLER OBFUSCATION (Assembled only on user gesture)
+         1. PORTRAIT SMART FALLBACK LOADER (GitHub Pages Root Resilience)
          ---------------------------------------------------------------------- */
-      // Char-code arrays prevent static HTML regex/scraper harvesting
-      var _eUser = [112, 101, 97, 99, 101]; // peace
-      var _eHost = [112, 101, 97, 99, 101, 109, 101, 100, 105, 97, 115, 111, 102, 116, 119, 97, 114, 101, 115, 121, 115, 116, 101, 109, 115, 46, 99, 111, 109]; // peacemediasoftwaresystems.com
-      var _pNums = [43, 50, 51, 52, 32, 56, 48, 51, 32, 55, 52, 53, 32, 56, 57, 49, 48]; // +234 803 745 8910
-      var _ghUrl = [104, 116, 116, 112, 115, 58, 47, 47, 103, 105, 116, 104, 117, 98, 46, 99, 111, 109, 47, 112, 101, 97, 99, 101, 109, 101, 100, 105, 97]; // https://github.com/peacemedia
+      var portraitCandidates = [
+        "./screenshot%2020261028.jpg",
+        "./screenshot%2020261028.png",
+        "./screenshot-20261028.jpg",
+        "./Screenshot_20261028.jpg",
+        "./e9353929-49e7-4b41-b5be-821b0b442533.jpg"
+      ];
+      var portraitAttempt = 0;
+
+      window.handlePortraitFallback = function (imgEl) {
+        if (portraitAttempt < portraitCandidates.length) {
+          imgEl.src = portraitCandidates[portraitAttempt];
+          portraitAttempt += 1;
+        } else {
+          imgEl.style.display = "none";
+          var fallback = document.getElementById("monogram-fallback");
+          if (fallback) fallback.style.display = "flex";
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. ANTI-SPAM CRAWLER OBFUSCATION (Assembled only on user gesture)
+         ---------------------------------------------------------------------- */
+      // peacemedia.ai.biz@gmail.com
+      var _eUser = [112, 101, 97, 99, 101, 109, 101, 100, 105, 97, 46, 97, 105, 46, 98, 105, 122];
+      var _eHost = [103, 109, 97, 105, 108, 46, 99, 111, 109];
+
+      // +2347045981611 (WhatsApp & Direct Line)
+      var _waDigits = [50, 51, 52, 55, 48, 52, 53, 57, 56, 49, 54, 49, 49];
+      var _pDisplay = [43, 50, 51, 52, 32, 55, 48, 52, 32, 53, 57, 56, 32, 49, 54, 49, 49];
+
+      // https://github.com/peacemedia-software-systems
+      var _ghUrl = [
+        104, 116, 116, 112, 115, 58, 47, 47, 103, 105, 116, 104, 117, 98, 46, 99, 111, 109, 47,
+        112, 101, 97, 99, 101, 109, 101, 100, 105, 97, 45, 115, 111, 102, 116, 119, 97, 114, 101, 45,
+        115, 121, 115, 116, 101, 109, 115
+      ];
 
       function decodeChars(arr) {
         return String.fromCharCode.apply(null, arr);
@@ -1521,14 +1545,45 @@
         return decodeChars(_eUser) + String.fromCharCode(64) + decodeChars(_eHost);
       }
 
-      function getPrincipalPhone() {
-        return decodeChars(_pNums);
+      function getPrincipalWhatsAppDigits() {
+        return decodeChars(_waDigits);
+      }
+
+      function getPrincipalPhoneDisplay() {
+        return decodeChars(_pDisplay);
       }
 
       var currentRevealedValue = "";
 
       window.openGithubChannel = function () {
         window.open(decodeChars(_ghUrl), "_blank", "noopener,noreferrer");
+      };
+
+      function buildMandateMessage(mandateLabel, includeScore) {
+        var msg = "Confidential Enquiry — Peacemedia Software Systems\nMandate: " + (mandateLabel || "Principal Briefing");
+        if (includeScore) {
+          var scoreEl = document.getElementById("score-value");
+          var badgeEl = document.getElementById("score-badge");
+          if (scoreEl && badgeEl) {
+            msg += "\nDiagnostic Self-Assessment: " + scoreEl.textContent + " (" + badgeEl.textContent + ")";
+          }
+        }
+        msg += "\nProtocol: Strict NDA / Zero Key Custody.";
+        return msg;
+      }
+
+      window.dispatchWhatsApp = function (mandateLabel, includeScore) {
+        var digits = getPrincipalWhatsAppDigits();
+        var text = encodeURIComponent(buildMandateMessage(mandateLabel, includeScore));
+        var url = "https://wa.me/" + digits + "?text=" + text;
+        window.open(url, "_blank", "noopener,noreferrer");
+      };
+
+      window.dispatchEmail = function (mandateLabel, includeScore) {
+        var email = getPrincipalEmail();
+        var subject = encodeURIComponent("Confidential Mandate — " + (mandateLabel || "Peacemedia Software Systems"));
+        var body = encodeURIComponent(buildMandateMessage(mandateLabel, includeScore));
+        window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
       };
 
       window.revealProtectedChannel = function (type) {
@@ -1539,15 +1594,16 @@
         if (type === "email") {
           var email = getPrincipalEmail();
           currentRevealedValue = email;
-          textEl.textContent = "DIRECT EMAIL: " + email;
-          linkEl.href = "mailto:" + email + "?subject=" + encodeURIComponent("Confidential Principal Enquiry — Peacemedia");
-          linkEl.textContent = "Compose Email";
+          textEl.textContent = "PRINCIPAL EMAIL: " + email;
+          linkEl.href = "mailto:" + email + "?subject=" + encodeURIComponent("Confidential Principal Enquiry — Peacemedia Software Systems");
+          linkEl.textContent = "Send Email";
         } else {
-          var phone = getPrincipalPhone();
-          currentRevealedValue = phone;
-          textEl.textContent = "DIRECT LINE: " + phone;
-          linkEl.href = "tel:" + phone.replace(/\s+/g, "");
-          linkEl.textContent = "Call Principal";
+          var phoneDisp = getPrincipalPhoneDisplay();
+          var digits = getPrincipalWhatsAppDigits();
+          currentRevealedValue = phoneDisp;
+          textEl.textContent = "DIRECT / WHATSAPP: " + phoneDisp;
+          linkEl.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent("Confidential Principal Enquiry — Peacemedia Software Systems");
+          linkEl.textContent = "Open WhatsApp";
         }
 
         banner.classList.add("active");
@@ -1555,12 +1611,8 @@
 
       window.copyRevealedValue = function () {
         if (!currentRevealedValue) return;
-        copyTextSafely(currentRevealedValue);
-      };
-
-      function copyTextSafely(str) {
         var ta = document.createElement("textarea");
-        ta.value = str;
+        ta.value = currentRevealedValue;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
@@ -1569,10 +1621,10 @@
           document.execCommand("copy");
         } catch (e) {}
         document.body.removeChild(ta);
-      }
+      };
 
       /* ----------------------------------------------------------------------
-         2. INTERACTIVE 30-SEC PROOF VERIFICATION SIMULATORS
+         3. INTERACTIVE 30-SEC PROOF VERIFICATION SIMULATORS
          ---------------------------------------------------------------------- */
       var activeTimers = {};
 
@@ -1623,7 +1675,6 @@
         var script = proofScripts[idx];
 
         var remaining = 30;
-        var step = 0;
 
         statusEl.textContent = "LIVE VERIFICATION RUNNING";
         timerEl.textContent = "00:30";
@@ -1636,10 +1687,8 @@
           timerEl.textContent = "00:" + secStr;
 
           if (remaining === 20) {
-            step = 1;
             feedEl.textContent = script.frames[1];
           } else if (remaining === 10) {
-            step = 2;
             feedEl.textContent = script.frames[2];
           } else if (remaining <= 0) {
             clearInterval(activeTimers[idx]);
@@ -1651,7 +1700,7 @@
       };
 
       /* ----------------------------------------------------------------------
-         3. EMBEDDED 8-QUESTION SOVEREIGNTY CALCULATOR
+         4. EMBEDDED 8-QUESTION DIAGNOSTIC COMPLIANCE & SOVEREIGNTY CALCULATOR
          ---------------------------------------------------------------------- */
       var questions = [
         {
@@ -1775,84 +1824,6 @@
       }
 
       renderDiagnosticQuestions();
-
-      /* ----------------------------------------------------------------------
-         4. CONFIDENTIAL ENQUIRY MODAL & ZERO-STORAGE DISPATCH
-         ---------------------------------------------------------------------- */
-      var generatedBriefText = "";
-
-      window.openEnquiryModal = function (mandateLabel, includeScore) {
-        var modal = document.getElementById("enquiry-modal");
-        var select = document.getElementById("mandate-select");
-        var scopeBox = document.getElementById("brief-scope");
-        var dispatchBox = document.getElementById("dispatch-box");
-
-        dispatchBox.classList.remove("visible");
-
-        if (mandateLabel) {
-          for (var i = 0; i < select.options.length; i++) {
-            if (select.options[i].value === mandateLabel) {
-              select.selectedIndex = i;
-              break;
-            }
-          }
-        }
-
-        if (includeScore) {
-          var currentScore = document.getElementById("score-value").textContent;
-          var currentBadge = document.getElementById("score-badge").textContent;
-          scopeBox.value = "Diagnostic Self-Assessment Score: " + currentScore + " (" + currentBadge + "). Requesting empirical 3-Day Audit.";
-        }
-
-        modal.classList.add("open");
-      };
-
-      window.closeEnquiryModal = function () {
-        document.getElementById("enquiry-modal").classList.remove("open");
-      };
-
-      window.handleEnquiryDispatch = function (e) {
-        e.preventDefault();
-        var mandate = document.getElementById("mandate-select").value;
-        var entity = document.getElementById("entity-type").value;
-        var identity = document.getElementById("principal-identity").value.trim();
-        var scope = document.getElementById("brief-scope").value.trim() || "Standard confidential mandate scope.";
-
-        generatedBriefText =
-          "CONFIDENTIAL PRINCIPAL ENQUIRY — PEACEMEDIA SOFTWARE SYSTEMS\n" +
-          "------------------------------------------------------------\n" +
-          "MANDATE TIER : " + mandate + "\n" +
-          "ENTITY CLASS : " + entity + "\n" +
-          "ORIGINATOR   : " + identity + "\n" +
-          "BRIEFING     : " + scope + "\n" +
-          "------------------------------------------------------------\n" +
-          "PROTOCOL     : Zero client data stored. Strict NDA default.";
-
-        document.getElementById("dispatch-preview").textContent = generatedBriefText;
-        document.getElementById("dispatch-box").classList.add("visible");
-      };
-
-      window.launchMailDispatch = function () {
-        var email = getPrincipalEmail();
-        var subject = encodeURIComponent("Confidential Mandate Enquiry — Peacemedia");
-        var body = encodeURIComponent(generatedBriefText);
-        window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
-      };
-
-      window.copyDispatchText = function () {
-        if (generatedBriefText) {
-          copyTextSafely(generatedBriefText);
-        }
-      };
-
-      // Close modal on Escape key or backdrop click
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeEnquiryModal();
-      });
-
-      document.getElementById("enquiry-modal").addEventListener("click", function (e) {
-        if (e.target === this) closeEnquiryModal();
-      });
     })();
   </script>
 </body>
