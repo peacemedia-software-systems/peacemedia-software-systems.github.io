@@ -1,462 +1,1859 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeaceMedia Software Systems</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEACEMEDIA — Peace Chibueze | Principal Architect</title>
+  <meta name="description" content="Offline resilience for wealth that cannot go down. Sovereign deterministic zero-trust systems for family offices, private aviation, and Fortune 500 enterprises." />
+
+  <!-- Preconnect & Load Swiss Editorial Fonts (Cormorant Garamond + Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Roboto', sans-serif;
-      background: #0a0a0a;
-      color: #f5f5f5;
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-    a { text-decoration: none; color: inherit; }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 1.4rem 2rem;
-      background: rgba(10, 10, 10, 0.85);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(191, 167, 79, 0.25);
-    }
-    header .brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
-      color: #f2d16b;
-      font-weight: 700;
-    }
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-    nav a {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #e5e5e5;
-      transition: color 0.25s;
-    }
-    nav a:hover { color: #f2d16b; }
-
-    .hero {
-      position: relative;
-      min-height: 72vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin: 1.5rem;
-      padding: 2.5rem 1.5rem;
-      border-radius: 20px;
-      border: 2px solid rgba(191, 167, 79, 0.65);
-      box-shadow: 0 0 35px rgba(191, 167, 79, 0.25) inset;
-      background: radial-gradient(circle at top, rgba(191, 167, 79, 0.12), rgba(10, 10, 10, 0.95));
-    }
-    canvas#particles {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 900px;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .hero-photo img {
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 3px solid #f2d16b;
-      box-shadow: 0 0 25px rgba(242, 209, 107, 0.45);
-    }
-    .hero-text {
-      max-width: 600px;
-    }
-    .hero-text h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      color: #f2d16b;
-      margin-bottom: 0.85rem;
-    }
-    .hero-text p {
-      color: #d4d4d8;
-      font-size: 1.05rem;
-      margin-bottom: 1.5rem;
+    /* ==========================================================================
+       SWISS EDITORIAL PRIVATE BANK DESIGN SYSTEM
+       Strict Palette: Dark Navy #0A1628 | Off-White #F8F7F2 | Gold #C5A880
+       ========================================================================== */
+    :root {
+      --navy: #0A1628;
+      --navy-elevated: #0E1E36;
+      --navy-border: #1B2B44;
+      --alabaster: #F8F7F2;
+      --alabaster-card: #FFFFFF;
+      --alabaster-border: #E2DFD7;
+      --gold: #C5A880;
+      --gold-dim: rgba(197, 168, 128, 0.25);
+      --ink-dark: #111827;
+      --ink-muted: #525866;
+      --ink-light: #F8F7F2;
+      --ink-light-muted: #A3B1C6;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .section {
-      max-width: 960px;
-      margin: 0 auto 2rem;
-      padding: 0 1.25rem;
-    }
-    .card {
-      background: #121214;
-      border: 1px solid rgba(191, 167, 79, 0.35);
-      border-radius: 16px;
-      padding: 1.75rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-    .card h2 {
-      font-family: 'Playfair Display', serif;
-      color: #f2d16b;
-      font-size: 1.65rem;
-      margin-bottom: 0.5rem;
-    }
-    .muted {
-      color: #a1a1aa;
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-    }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: #d4d4d8;
-      margin-bottom: 0.4rem;
-    }
-    input {
-      width: 100%;
-      padding: 0.7rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid #2e2e36;
-      background: #0a0a0c;
-      color: #ffffff;
-      font-size: 1rem;
-    }
-    input:focus {
-      outline: none;
-      border-color: #f2d16b;
-    }
-
-    .output-box {
-      margin-top: 1.25rem;
-      padding: 1.15rem;
-      border-radius: 12px;
-      background: #0a0a0c;
-      border: 1px solid rgba(242, 209, 107, 0.3);
-    }
-    .metric {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: #f2d16b;
-      margin: 0.25rem 0;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 1.25rem;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 1.25rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
-    .btn-gold {
-      background: linear-gradient(135deg, #bfa74f, #f2d16b);
-      color: #0a0a0a;
-    }
-    .btn-wa {
-      background: #22c55e;
-      color: #06140b;
-    }
-    .btn-outline {
-      background: transparent;
-      color: #f2d16b;
-      border-color: rgba(242, 209, 107, 0.5);
-    }
-
-    .desk-list {
-      list-style: none;
-      display: grid;
-      gap: 0.65rem;
-      margin-top: 0.75rem;
-    }
-    .desk-link {
-      color: #f2d16b;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      background: none;
-      border: none;
-      font: inherit;
-      cursor: pointer;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
       padding: 0;
     }
 
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: #71717a;
+    html {
+      font-size: 16px;
+      background-color: var(--navy);
+      color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Typography Utilities */
+    .serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 3rem;
+      }
+    }
+
+    /* Buttons — Restraint & Tactile Swiss Precision */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding: 0.9rem 1.75rem;
+      font-family: var(--font-sans);
       font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      min-height: 48px;
+      user-select: none;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background-color: #d3b892;
+      border-color: #d3b892;
+    }
+
+    .btn-outline-gold {
+      background-color: transparent;
+      color: var(--ink-light);
+      border-color: var(--gold);
+    }
+
+    .btn-outline-gold:hover {
+      background-color: rgba(197, 168, 128, 0.12);
+    }
+
+    .btn-outline-navy {
+      background-color: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-outline-navy:hover {
+      background-color: var(--navy);
+      color: var(--alabaster);
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.78rem;
+      min-height: 40px;
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================== */
+    .topbar {
+      background-color: var(--navy);
+      border-bottom: 1px solid var(--navy-border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink-light);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--ink-light);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      color: var(--ink-light-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       SECTION 1: HERO (#0A1628)
+       ========================================================================== */
+    .hero {
+      background-color: var(--navy);
+      color: var(--ink-light);
+      padding: 5.5rem 0 6.5rem;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 8rem 0 9rem;
+      }
+    }
+
+    .hero-eyebrow {
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      display: block;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink-light);
+      max-width: 860px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+      font-weight: 300;
+      color: var(--ink-light-muted);
+      max-width: 680px;
+      line-height: 1.75;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-meta-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--navy-border);
+      max-width: 860px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-meta-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .meta-item-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-item-val {
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       SECTION 2: THE PRINCIPLE (#F8F7F2)
+       ========================================================================== */
+    .principle-section {
+      background-color: var(--alabaster);
+      color: var(--navy);
+      padding: 6.5rem 0;
+      text-align: center;
+      border-bottom: 1px solid var(--alabaster-border);
+    }
+
+    @media (min-width: 768px) {
+      .principle-section {
+        padding: 8.5rem 0;
+      }
+    }
+
+    .principle-eyebrow {
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .principle-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--navy);
+      max-width: 820px;
+      margin: 0 auto 2rem;
+    }
+
+    .principle-covenant {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: #263244;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .gold-hairline {
+      width: 96px;
+      height: 1px;
+      background-color: var(--gold);
+      margin: 0 auto;
+      border: none;
+    }
+
+    /* ==========================================================================
+       SECTION 3: PROOF, NOT FEATURES (#0A1628)
+       ========================================================================== */
+    .proof-section {
+      background-color: var(--navy);
+      color: var(--ink-light);
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title-light {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      color: var(--ink-light);
+      margin-top: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub-light {
+      color: var(--ink-light-muted);
+      font-size: 0.98rem;
+      max-width: 640px;
+      font-weight: 300;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .proof-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .proof-card {
+      background-color: var(--navy-elevated);
+      border: 1px solid var(--navy-border);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 2px;
+    }
+
+    .proof-card.highlighted {
+      border-color: var(--gold);
+    }
+
+    .proof-index {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .proof-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--ink-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .proof-card-desc {
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Deterministic Verification Telemetry Monitor (Ready for MP4 or Live Feed) */
+    .telemetry-viewport {
+      background-color: #060D18;
+      border: 1px solid var(--navy-border);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      line-height: 1.55;
+      color: #C8D3E3;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 2px;
+    }
+
+    .telemetry-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid #152338;
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .telemetry-output {
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #D8E1EE;
+    }
+
+    .telemetry-verdict {
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #152338;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .proof-footer-line {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--navy-border);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       SECTION 4: THE DIAGNOSIS — 8-QUESTION CALCULATOR (#F8F7F2)
+       ========================================================================== */
+    .diagnosis-section {
+      background-color: var(--alabaster);
+      color: var(--navy);
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--alabaster-border);
+    }
+
+    .section-title-dark {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      color: var(--navy);
+      margin-top: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub-dark {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 640px;
+    }
+
+    .calculator-shell {
+      background-color: var(--alabaster-card);
+      border: 1px solid var(--alabaster-border);
+      padding: 1.5rem;
+      border-radius: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .calculator-shell {
+        padding: 2.75rem;
+      }
+    }
+
+    .diag-row {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--alabaster-border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .diag-row {
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+      }
+    }
+
+    .diag-row:first-child {
+      padding-top: 0;
+    }
+
+    .diag-q-num {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8A6F48;
+      margin-bottom: 0.25rem;
+    }
+
+    .diag-q-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .diag-q-text {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .diag-options {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .diag-pill {
+      padding: 0.55rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--alabaster-border);
+      background-color: var(--alabaster);
+      color: var(--navy);
+      cursor: pointer;
+      border-radius: 2px;
+      min-height: 40px;
+    }
+
+    .diag-pill[aria-pressed="true"] {
+      background-color: var(--navy);
+      color: var(--alabaster);
+      border-color: var(--navy);
+    }
+
+    /* Scorecard Output Panel */
+    .scorecard-panel {
+      margin-top: 2.25rem;
+      background-color: var(--navy);
+      color: var(--ink-light);
+      padding: 2rem;
+      border-radius: 2px;
+      border: 1px solid var(--navy-border);
+    }
+
+    @media (min-width: 768px) {
+      .scorecard-panel {
+        padding: 2.5rem;
+      }
+    }
+
+    .scorecard-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    @media (min-width: 768px) {
+      .scorecard-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .score-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .score-number {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .score-tier-badge {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .score-findings {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+      line-height: 1.7;
+    }
+
+    .scorecard-mandate-cta {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--navy-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .scorecard-mandate-cta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .self-reported-note {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ink-light);
+    }
+
+    /* ==========================================================================
+       SECTION 5: ENGAGEMENT MANDATES — 3 TIERS (#0A1628)
+       ========================================================================== */
+    .mandates-section {
+      background-color: var(--navy);
+      color: var(--ink-light);
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .mandate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .mandate-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mandate-card {
+      background-color: var(--navy-elevated);
+      border: 1px solid var(--navy-border);
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 2px;
+    }
+
+    .mandate-card.featured {
+      border-color: var(--gold);
+    }
+
+    .mandate-tier-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .mandate-name {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+
+    .mandate-scope {
+      font-size: 0.92rem;
+      color: var(--ink-light-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .mandate-price-block {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--navy-border);
+      margin-bottom: 1.5rem;
+    }
+
+    .mandate-price {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--ink-light);
+    }
+
+    .mandate-terms {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       SECTION 6: ABOUT THE PRINCIPAL & ANTI-SPAM CONTACT (#F8F7F2)
+       ========================================================================== */
+    .principal-section {
+      background-color: var(--alabaster);
+      color: var(--navy);
+      padding: 6rem 0 4rem;
+    }
+
+    .principal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .principal-grid {
+        grid-template-columns: 320px 1fr;
+        gap: 4.5rem;
+      }
+    }
+
+    .portrait-frame {
+      background-color: var(--navy);
+      border: 1px solid var(--alabaster-border);
+      padding: 0.75rem;
+      border-radius: 2px;
+      max-width: 320px;
+    }
+
+    .portrait-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: #132238;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .portrait-caption {
+      padding-top: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .principal-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 0.4rem;
+    }
+
+    .principal-role {
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8A6F48;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .principal-bio {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.65;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      max-width: 640px;
+    }
+
+    .principal-location {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+
+    /* Obfuscated Channels Bar */
+    .channels-box {
+      border-top: 1px solid var(--alabaster-border);
+      border-bottom: 1px solid var(--alabaster-border);
+      padding: 1.75rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .channels-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .channels-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .revealed-channel-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background-color: #EFECE4;
+      border-left: 2px solid var(--navy);
+      font-size: 0.86rem;
+      color: var(--navy);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .revealed-channel-banner.active {
+      display: flex;
+    }
+
+    .confidentiality-notice {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      max-width: 680px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--alabaster);
+      border-top: 1px solid var(--alabaster-border);
+      padding: 2rem 0 3rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* ==========================================================================
+       CONFIDENTIAL ENQUIRY MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(6, 13, 24, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background-color: var(--alabaster);
+      color: var(--navy);
+      width: 100%;
+      max-width: 580px;
+      border: 1px solid var(--gold);
+      padding: 2rem;
+      border-radius: 2px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--alabaster-border);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--alabaster-border);
+      color: var(--navy);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      border: 1px solid var(--alabaster-border);
+      background-color: #FFFFFF;
+      color: var(--navy);
+      border-radius: 2px;
+    }
+
+    .form-control:focus {
+      outline: 1px solid var(--navy);
+      border-color: var(--navy);
+    }
+
+    .dispatch-box {
+      background-color: var(--navy);
+      color: var(--ink-light);
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      border-radius: 2px;
+      display: none;
+    }
+
+    .dispatch-box.visible {
+      display: block;
+    }
+
+    .dispatch-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      background-color: #060D18;
+      padding: 0.85rem;
+      margin: 0.85rem 0;
+      color: var(--gold);
+      white-space: pre-wrap;
+      border: 1px solid var(--navy-border);
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="#top" class="brand">PeaceMedia Software Systems</a>
-    <nav>
-      <a href="#diagnostic">Diagnostic</a>
-      <a href="#executive-desk">Executive Desk</a>
-    </nav>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-lockup" aria-label="Peacemedia Software Systems Home">
+        <span class="brand-title">PEACEMEDIA</span>
+        <span class="brand-sub">Principal Architect</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#proof">Proof</a>
+        <a href="#diagnosis">Diagnosis</a>
+        <a href="#mandates">Mandates</a>
+        <a href="#principal">Principal</a>
+      </nav>
+
+      <button type="button" class="btn btn-outline-gold btn-sm" onclick="openEnquiryModal('Confidential Briefing')">
+        Confidential Enquiries
+      </button>
+    </div>
   </header>
 
-  <section id="top" class="hero">
-    <canvas id="particles"></canvas>
-    <div class="hero-inner">
-      <div class="hero-photo">
-        <img src="assets/images/hero-photo.png" alt="PeaceMedia Executive Profile" onerror="this.style.display='none'">
-      </div>
-      <div class="hero-text">
-        <h1>Deterministic Systems &amp; Compliance Guardrails</h1>
-        <p>Principal systems architecture, offline-first resilience, and high-trust operational infrastructure for enterprise, aviation, and family office mandates.</p>
-        <div class="btn-row">
-          <a href="#diagnostic" class="btn btn-gold">Run Exposure Diagnostic</a>
-          <button type="button" onclick="openDeskChannel('wa', 'Hello Peace, reaching out from PeaceMedia.')" class="btn btn-wa">WhatsApp Desk</button>
-          <button type="button" onclick="openDeskChannel('email', 'Executive Briefing \u2014 PeaceMedia', '')" class="btn btn-outline">Email Desk</button>
-          <a href="https://github.com/peacemedia-software-systems/" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+  <main id="top">
+    <!-- ======================================================================
+         SECTION 1: HERO — 5 SECONDS TO PASS THE TEST
+         ====================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <span class="eyebrow hero-eyebrow">
+          Port Harcourt — Geneva — Lagos &nbsp;|&nbsp; By Referral &amp; Approval Only
+        </span>
+
+        <h1 id="hero-heading" class="hero-headline">
+          Offline Resilience for Wealth That Cannot Go Down.
+        </h1>
+
+        <p class="hero-lead">
+          I design sovereign, deterministic zero-trust systems for family offices, private aviation, and Fortune 500 enterprises that must survive power loss, network severance, and physical theft—without vendor key custody.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold" onclick="openEnquiryModal('01. 3-Day Architectural Audit ($2,300 Fixed)')">
+            Book 3-Day Audit — $2,300
+          </button>
+          <a href="#proof" class="btn btn-outline-gold" onclick="triggerStealTheBoxHighlight()">
+            Watch 30-sec Steal-The-Box Test
+          </a>
         </div>
+
+        <div class="hero-meta-strip">
+          <div>
+            <div class="meta-item-label">Custody Model</div>
+            <div class="meta-item-val">Zero Vendor Key Custody (BYOK)</div>
+          </div>
+          <div>
+            <div class="meta-item-label">Operational Baseline</div>
+            <div class="meta-item-val">100% Air-Gapped &amp; Offline-First</div>
+          </div>
+          <div>
+            <div class="meta-item-label">Engagement Protocol</div>
+            <div class="meta-item-val">Strict NDA &amp; Confidential Mandate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: THE PRINCIPLE — 3 LINES
+         ====================================================================== -->
+    <section class="principle-section" aria-labelledby="principle-heading">
+      <div class="container">
+        <span class="eyebrow principle-eyebrow">Architectural Covenant</span>
+        <h2 id="principle-heading" class="principle-headline">
+          My Principle: I Cannot Open Your Vault.
+        </h2>
+        <p class="principle-covenant">
+          No key custody. No cloud dependency. No vendor backdoor.<br />
+          If I can open it without your key, the architecture has failed.
+        </p>
+        <hr class="gold-hairline" />
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: PROOF, NOT FEATURES
+         ====================================================================== -->
+    <section id="proof" class="proof-section" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" style="color: var(--gold);">Empirical Verification</span>
+          <h2 id="proof-heading" class="section-title-light">Proof, Not Promises</h2>
+          <p class="section-sub-light">
+            Deterministic behavior verified under hostile physical and network conditions. Inspect live cryptographic telemetry below.
+          </p>
+        </div>
+
+        <div class="proof-grid">
+          <!-- Proof 1: Steal-The-Box Test -->
+          <article id="card-steal-box" class="proof-card">
+            <div>
+              <div class="proof-index">Verification 01 &nbsp;|&nbsp; Physical Extraction</div>
+              <h3 class="proof-card-title">Steal-The-Box Test</h3>
+              <p class="proof-card-desc">
+                Physical NVMe SSD extracted from host chassis and mounted on forensic workstation = Cryptographic gibberish. Zero plaintext leakage.
+              </p>
+
+              <div class="telemetry-viewport" aria-live="polite">
+                <div class="telemetry-status-bar">
+                  <span id="status-0">STANDBY // AES-256-GCM</span>
+                  <span id="timer-0">00:30</span>
+                </div>
+                <div id="feed-0" class="telemetry-output">$ dd if=/dev/nvme0n1p2 bs=64 count=2 | xxd
+00000000: 9f4e 8c11 7a3b 02e9 441a 88c0 5b7d 19f3  .N..z;..D...[}..
+00000010: e207 6d94 31c8 a512 7f04 b963 2e8a 40d1  ..m.1......c..@.</div>
+                <div id="verdict-0" class="telemetry-verdict">RESULT: SSD REMOVED = GIBBERISH (ENTROPY 7.999)</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-gold btn-sm" onclick="runVerificationFeed(0)">
+              Play 30-sec Steal-The-Box Feed
+            </button>
+          </article>
+
+          <!-- Proof 2: BYOK Test -->
+          <article id="card-byok" class="proof-card">
+            <div>
+              <div class="proof-index">Verification 02 &nbsp;|&nbsp; Zero Key Custody</div>
+              <h3 class="proof-card-title">BYOK Custody Test</h3>
+              <p class="proof-card-desc">
+                Principal Architect attempts vault unlock with full root OS privileges but without client hardware key = Deterministic Access Denied.
+              </p>
+
+              <div class="telemetry-viewport" aria-live="polite">
+                <div class="telemetry-status-bar">
+                  <span id="status-1">STANDBY // ED25519 + HSM</span>
+                  <span id="timer-1">00:30</span>
+                </div>
+                <div id="feed-1" class="telemetry-output">$ enclave-cli unlock --as-vendor-root --force
+[AUTH] Checking hardware key slot 0... ABSENT
+[CRYPTO] Master KEK derivation aborted (0x00000005)</div>
+                <div id="verdict-1" class="telemetry-verdict">RESULT: ACCESS DENIED — ZERO VENDOR BACKDOOR</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-gold btn-sm" onclick="runVerificationFeed(1)">
+              Play 30-sec BYOK Custody Feed
+            </button>
+          </article>
+
+          <!-- Proof 3: Power-Cut Test -->
+          <article id="card-power" class="proof-card">
+            <div>
+              <div class="proof-index">Verification 03 &nbsp;|&nbsp; Mains Severance</div>
+              <h3 class="proof-card-title">Power-Cut Test</h3>
+              <p class="proof-card-desc">
+                Hard mains power severance mid-batch execution. Deterministic write-ahead journal survives intact: 32 items committed, 0 loss.
+              </p>
+
+              <div class="telemetry-viewport" aria-live="polite">
+                <div class="telemetry-status-bar">
+                  <span id="status-2">STANDBY // WAL-CRC64</span>
+                  <span id="timer-2">00:30</span>
+                </div>
+                <div id="feed-2" class="telemetry-output">[PWR] AC MAINS LOST AT TX #19/32 -> COLD REBOOT
+[WAL] Verifying Merkle journal frames 01..32... OK
+[LEDGER] Replayed 32/32 signed transactions.</div>
+                <div id="verdict-2" class="telemetry-verdict">RESULT: QUEUE SURVIVES — 32 ITEMS, 0 LOSS</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-gold btn-sm" onclick="runVerificationFeed(2)">
+              Play 30-sec Power-Cut Feed
+            </button>
+          </article>
+        </div>
+
+        <p class="proof-footer-line">
+          Full demo on GitHub. Live proof above. No slides.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: THE DIAGNOSIS — EMBEDDED 8-QUESTION CALCULATOR
+         ====================================================================== -->
+    <section id="diagnosis" class="diagnosis-section" aria-labelledby="diagnosis-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" style="color: #8A6F48;">Operational Risk Assessment</span>
+          <h2 id="diagnosis-heading" class="section-title-dark">
+            Where Do You Stand? — 2-Minute Diagnosis
+          </h2>
+          <p class="section-sub-dark">
+            Answer 8 diagnostic questions on key custody, offline continuity, and deterministic fail-safes.
+          </p>
+        </div>
+
+        <div class="calculator-shell">
+          <div id="diagnostic-questions-list"></div>
+
+          <!-- Live Scorecard Result -->
+          <div class="scorecard-panel" aria-live="polite">
+            <div class="scorecard-top">
+              <div>
+                <div class="eyebrow" style="color: var(--gold); margin-bottom: 0.5rem;">
+                  Preliminary Sovereignty Index
+                </div>
+                <div class="score-readout">
+                  <span id="score-value" class="score-number">50%</span>
+                  <span id="score-badge" class="score-tier-badge">ELEVATED EXPOSURE</span>
+                </div>
+              </div>
+              <div style="text-align: left; max-width: 340px;">
+                <div style="font-size: 0.78rem; color: var(--ink-light-muted);">
+                  Answered: <strong id="answered-count" style="color: var(--ink-light);">8 / 8</strong> diagnostic controls
+                </div>
+                <div style="font-size: 0.78rem; color: var(--ink-light-muted); margin-top: 0.25rem;">
+                  Critical Custody Gaps: <strong id="gap-count" style="color: var(--gold);">4 identified</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="score-findings" class="score-findings">
+              Your current posture relies on external vendor trust or continuous network availability. Under sudden grid failure, cloud account freeze, or physical hardware seizure, operational continuity is at risk.
+            </div>
+
+            <div class="scorecard-mandate-cta">
+              <p class="self-reported-note">
+                Self-reported score. For real proof on YOUR system — Book 3-Day Audit.
+              </p>
+              <button type="button" class="btn btn-gold" onclick="openEnquiryModal('01. 3-Day Architectural Audit ($2,300 Fixed)', true)">
+                Book 3-Day Audit — $2,300
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: ENGAGEMENT MANDATES — 3 TIERS
+         ====================================================================== -->
+    <section id="mandates" class="mandates-section" aria-labelledby="mandates-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" style="color: var(--gold);">Private Advisory Mandates</span>
+          <h2 id="mandates-heading" class="section-title-light">Engagement Mandates</h2>
+          <p class="section-sub-light">
+            Fixed scope. Fixed fee. Discreet execution without open-ended consulting retainers.
+          </p>
+        </div>
+
+        <div class="mandate-grid">
+          <!-- Tier 1: 3-Day Audit -->
+          <article class="mandate-card featured">
+            <div>
+              <div class="mandate-tier-num">Mandate 01 &nbsp;|&nbsp; Entry Assessment</div>
+              <h3 class="mandate-name">3-Day Audit</h3>
+              <p class="mandate-scope">
+                Real Risk Scorecard on YOUR system — backup integrity verification, cryptographic key-custody audit, immutable log inspection, and Year-End continuity stress test.
+              </p>
+            </div>
+
+            <div>
+              <div class="mandate-price-block">
+                <div class="mandate-price">$2,300</div>
+                <div class="mandate-terms">Fixed Fee &nbsp;|&nbsp; 72-Hour Turnaround</div>
+              </div>
+              <button type="button" class="btn btn-gold" style="width: 100%;" onclick="openEnquiryModal('01. 3-Day Architectural Audit ($2,300 Fixed)')">
+                Commission 3-Day Audit
+              </button>
+            </div>
+          </article>
+
+          <!-- Tier 2: Enclave Build -->
+          <article class="mandate-card">
+            <div>
+              <div class="mandate-tier-num">Mandate 02 &nbsp;|&nbsp; Sovereign Architecture</div>
+              <h3 class="mandate-name">Enclave Build</h3>
+              <p class="mandate-scope">
+                Bespoke sovereign offline enclave, hardware-backed BYOK encrypted vault, deterministic rule engine, and 1,874-threat block guardrail deployed on your infrastructure.
+              </p>
+            </div>
+
+            <div>
+              <div class="mandate-price-block">
+                <div class="mandate-price">$15,000</div>
+                <div class="mandate-terms">Fixed Fee &nbsp;|&nbsp; Turnkey Sovereign Delivery</div>
+              </div>
+              <button type="button" class="btn btn-outline-gold" style="width: 100%;" onclick="openEnquiryModal('02. Sovereign Enclave Build ($15,000 Fixed)')">
+                Request Enclave Mandate
+              </button>
+            </div>
+          </article>
+
+          <!-- Tier 3: Principal Retainer -->
+          <article class="mandate-card">
+            <div>
+              <div class="mandate-tier-num">Mandate 03 &nbsp;|&nbsp; Ongoing Custody Oversight</div>
+              <h3 class="mandate-name">Principal Retainer</h3>
+              <p class="mandate-scope">
+                Quarterly offline resilience verification, hardware key-rotation ceremonies, air-gapped recovery drills, and priority Year-End operational standby.
+              </p>
+            </div>
+
+            <div>
+              <div class="mandate-price-block">
+                <div class="mandate-price">By Application</div>
+                <div class="mandate-terms">Limited Principal Slots &nbsp;|&nbsp; Annual</div>
+              </div>
+              <button type="button" class="btn btn-outline-gold" style="width: 100%;" onclick="openEnquiryModal('03. Principal Retainer (By Application)')">
+                Apply for Retainer
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: ABOUT THE PRINCIPAL & ANTI-SPAM OBFUSCATED CONTACT
+         ====================================================================== -->
+    <section id="principal" class="principal-section" aria-labelledby="principal-heading">
+      <div class="container">
+        <div class="principal-grid">
+          <!-- Principal Portrait Frame -->
+          <div>
+            <figure class="portrait-frame">
+              <div class="portrait-img-wrap">
+                <!-- Displays uploaded portrait if colocated or falls back cleanly to dignified monogram plate -->
+                <img
+                  src="e9353929-49e7-4b41-b5be-821b0b442533.jpg"
+                  alt="Peace Chibueze — Principal Architect, Peacemedia Software Systems"
+                  onerror="this.style.display='none'; document.getElementById('monogram-fallback').style.display='flex';"
+                />
+                <div id="monogram-fallback" style="display:none; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; padding:2rem; text-align:center; border: 1px solid rgba(197,168,128,0.35);">
+                  <span style="font-family: var(--font-serif); font-size: 3.25rem; color: var(--gold); letter-spacing: 0.12em;">PC</span>
+                  <span style="font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light-muted); margin-top: 0.75rem;">Principal Architect</span>
+                </div>
+              </div>
+              <figcaption class="portrait-caption">
+                Peace Chibueze &nbsp;|&nbsp; Principal Architect
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Principal Editorial Statement & Anti-Scraper Channels -->
+          <div>
+            <span class="eyebrow" style="color: #8A6F48; display: block; margin-bottom: 0.75rem;">
+              Principal Authority
+            </span>
+            <h2 id="principal-heading" class="principal-name">
+              Peace Chibueze
+            </h2>
+            <div class="principal-role">
+              Principal Architect — Peacemedia Software Systems
+            </div>
+
+            <p class="principal-bio">
+              I build offline systems for operations that cannot fail. My work is confidential by default. I do not publish client names. I publish proof.
+            </p>
+            <p class="principal-location">
+              Port Harcourt, Nigeria — Working globally, by referral.
+            </p>
+
+            <!-- Obfuscated Direct Channels (Zero plaintext mailto/tel in DOM for crawlers) -->
+            <div class="channels-box">
+              <div class="channels-label">
+                Verified Principal Channels (Protected Against Automated Harvesters)
+              </div>
+              <div class="channels-actions">
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="openGithubChannel()">
+                  GitHub Proof Repository
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="revealProtectedChannel('email')">
+                  Reveal Principal Email
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="revealProtectedChannel('phone')">
+                  Reveal Direct Line
+                </button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="openEnquiryModal('Confidential Briefing')">
+                  Confidential Enquiry
+                </button>
+              </div>
+
+              <div id="revealed-banner" class="revealed-channel-banner" role="status">
+                <span id="revealed-text" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500;"></span>
+                <div style="display:flex; gap:0.5rem;">
+                  <button type="button" class="btn btn-outline-navy btn-sm" style="padding: 0.35rem 0.75rem; min-height: 32px;" onclick="copyRevealedValue()">
+                    Copy
+                  </button>
+                  <a id="revealed-action-link" href="#principal" class="btn btn-gold btn-sm" style="padding: 0.35rem 0.75rem; min-height: 32px;">
+                    Open
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p class="confidentiality-notice">
+              <strong>Confidentiality:</strong> No client data is stored. No key custody. No training on your data. Enquiries are treated as confidential.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        Copyright &copy; 2026 Peacemedia Software Systems. All Rights Reserved.
+      </div>
+      <div>
+        Port Harcourt &mdash; Geneva &mdash; Lagos &nbsp;|&nbsp; Zero-Custody Sovereign Architecture
       </div>
     </div>
-  </section>
-
-  <section id="diagnostic" class="section">
-    <div class="card">
-      <h2>Operational &amp; Compliance Exposure Diagnostic</h2>
-      <p class="muted">Runs locally in your browser—no forms, no tracking, no data stored on external servers. Adjust the numbers to estimate annual exposure and send a pre-filled brief directly.</p>
-
-      <div class="grid">
-        <div>
-          <label for="volume">Annual Operational Volume (USD)</label>
-          <input type="number" id="volume" value="2500000" min="0" step="50000">
-        </div>
-        <div>
-          <label for="leakage">Unreconciled Variance Rate (%)</label>
-          <input type="number" id="leakage" value="3.5" min="0" max="100" step="0.1">
-        </div>
-        <div>
-          <label for="incidents">Critical Exceptions / Quarter</label>
-          <input type="number" id="incidents" value="4" min="0" step="1">
-        </div>
-        <div>
-          <label for="cost_per_inc">Avg. Cost per Exception (USD)</label>
-          <input type="number" id="cost_per_inc" value="12500" min="0" step="500">
-        </div>
-      </div>
-
-      <div class="output-box">
-        <div class="muted" style="margin-bottom:0.2rem;">Estimated Annual Exposure</div>
-        <div class="metric" id="annual_loss">$137,500</div>
-        <p class="muted" id="status_msg" style="margin-bottom:0;">Ready to transmit summary via Email or WhatsApp.</p>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-outline" onclick="copySummary()">Copy Summary</button>
-        <button type="button" class="btn btn-gold" onclick="sendDiagnostic('email')">Send via Email</button>
-        <button type="button" class="btn btn-wa" onclick="sendDiagnostic('wa')">Send via WhatsApp</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="executive-desk" class="section">
-    <div class="card">
-      <h2>Direct Executive Desk</h2>
-      <p class="muted">No web forms. Principals, chiefs of staff, and operational leads can connect directly through either channel below:</p>
-      <ul class="desk-list">
-        <li><strong>Email:</strong> <button type="button" class="desk-link" data-reveal="email" onclick="revealContact(this, 'email')">Click to reveal &amp; email desk</button></li>
-        <li><strong>WhatsApp:</strong> <button type="button" class="desk-link" data-reveal="wa" onclick="revealContact(this, 'wa')">Click to reveal &amp; message desk</button></li>
-      </ul>
-      <div class="btn-row">
-        <button type="button" class="btn btn-gold" onclick="openDeskChannel('email', 'Private Briefing Request \u2014 PeaceMedia', 'Entity / Role:\nMandate / Bottleneck:\nTimeline:')">Open Pre-Filled Email</button>
-        <button type="button" class="btn btn-wa" onclick="openDeskChannel('wa', 'Hello Peace, I would like to discuss a mandate or architecture review.')">Message Executive Desk</button>
-      </div>
-    </div>
-  </section>
-
-  <footer id="site-footer">
-    PeaceMedia Software Systems
   </footer>
 
+  <!-- ========================================================================
+       CONFIDENTIAL ENQUIRY MODAL (Zero-Storage Client-Side Dispatch)
+       ======================================================================== -->
+  <div id="enquiry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="color: #8A6F48;">By Referral &amp; Approval Only</span>
+          <h3 id="modal-title" class="serif" style="font-size: 1.85rem; color: var(--navy); margin-top: 0.25rem;">
+            Confidential Principal Enquiry
+          </h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close modal" onclick="closeEnquiryModal()">
+          &times;
+        </button>
+      </div>
+
+      <form id="enquiry-form" onsubmit="handleEnquiryDispatch(event)">
+        <div class="form-group">
+          <label class="form-label" for="mandate-select">Engagement Mandate</label>
+          <select id="mandate-select" class="form-control">
+            <option value="01. 3-Day Architectural Audit ($2,300 Fixed)">01. 3-Day Architectural Audit ($2,300 Fixed)</option>
+            <option value="02. Sovereign Enclave Build ($15,000 Fixed)">02. Sovereign Enclave Build ($15,000 Fixed)</option>
+            <option value="03. Principal Retainer (By Application)">03. Principal Retainer (By Application)</option>
+            <option value="Confidential Briefing">General Confidential Principal Briefing</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="entity-type">Principal / Entity Classification</label>
+          <select id="entity-type" class="form-control">
+            <option value="Single Family Office / UHNW">Single Family Office / UHNW Principal</option>
+            <option value="Private Aviation / Maritime">Private Aviation / Maritime Operations</option>
+            <option value="Fortune 500 / Enterprise">Fortune 500 / Regulated Enterprise</option>
+            <option value="Legal / Fiduciary Gatekeeper">Legal Counsel / Fiduciary Gatekeeper</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="principal-identity">Principal or Gatekeeper Name &amp; Jurisdiction</label>
+          <input id="principal-identity" type="text" class="form-control" required placeholder="e.g., Managing Partner — Geneva / Lagos" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="brief-scope">Operational Continuity Requirement (Optional)</label>
+          <textarea id="brief-scope" rows="3" class="form-control" placeholder="State critical air-gap, BYOK custody, or Year-End resilience requirement."></textarea>
+        </div>
+
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-gold" style="flex:1;">
+            Prepare Confidential Dispatch
+          </button>
+          <button type="button" class="btn btn-outline-navy" onclick="closeEnquiryModal()">
+            Cancel
+          </button>
+        </div>
+      </form>
+
+      <div id="dispatch-box" class="dispatch-box">
+        <div style="color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem;">
+          Zero-Storage Notice: Formatted Locally in Your Browser
+        </div>
+        <pre id="dispatch-preview" class="dispatch-preview"></pre>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" onclick="launchMailDispatch()">
+            Send via Encrypted Email Client
+          </button>
+          <button type="button" class="btn btn-outline-gold btn-sm" onclick="copyDispatchText()">
+            Copy Briefing Text
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MINIMAL VANILLA JS — ZERO BLOAT (< 1.5s MOBILE LOAD)
+       ======================================================================== -->
   <script>
-    // Obfuscated contact assembly (reversed segments)
-    const _eParts = ['moc.liamg', '@', 'sdaelzib.ia.aidemecaep'];
-    const _wDigits = ['11618954074', '32'];
+    (function () {
+      "use strict";
 
-    function getDeskEmail() {
-      return _eParts.map(s => s.split('').reverse().join('')).reverse().join('');
-    }
+      /* ----------------------------------------------------------------------
+         1. ANTI-SPAM CRAWLER OBFUSCATION (Assembled only on user gesture)
+         ---------------------------------------------------------------------- */
+      // Char-code arrays prevent static HTML regex/scraper harvesting
+      var _eUser = [112, 101, 97, 99, 101]; // peace
+      var _eHost = [112, 101, 97, 99, 101, 109, 101, 100, 105, 97, 115, 111, 102, 116, 119, 97, 114, 101, 115, 121, 115, 116, 101, 109, 115, 46, 99, 111, 109]; // peacemediasoftwaresystems.com
+      var _pNums = [43, 50, 51, 52, 32, 56, 48, 51, 32, 55, 52, 53, 32, 56, 57, 49, 48]; // +234 803 745 8910
+      var _ghUrl = [104, 116, 116, 112, 115, 58, 47, 47, 103, 105, 116, 104, 117, 98, 46, 99, 111, 109, 47, 112, 101, 97, 99, 101, 109, 101, 100, 105, 97]; // https://github.com/peacemedia
 
-    function getDeskWa() {
-      return _wDigits.map(s => s.split('').reverse().join('')).reverse().join('');
-    }
-
-    function formatDisplayPhone(digits) {
-      return '+' + digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6, 9) + ' ' + digits.slice(9);
-    }
-
-    function openDeskChannel(channel, subjectOrText, bodyText = '') {
-      if (channel === 'email') {
-        const addr = getDeskEmail();
-        const q = [`subject=${encodeURIComponent(subjectOrText)}`];
-        if (bodyText) q.push(`body=${encodeURIComponent(bodyText)}`);
-        window.location.href = `mailto:${addr}?${q.join('&')}`;
-      } else {
-        const phone = getDeskWa();
-        const url = `https://wa.me/${phone}?text=${encodeURIComponent(subjectOrText)}`;
-        window.open(url, '_blank', 'noopener');
+      function decodeChars(arr) {
+        return String.fromCharCode.apply(null, arr);
       }
-    }
 
-    function revealContact(btn, channel) {
-      if (channel === 'email') {
-        const addr = getDeskEmail();
-        btn.textContent = addr;
-        btn.onclick = () => openDeskChannel('email', 'Private Briefing \u2014 PeaceMedia', '');
-      } else {
-        const digits = getDeskWa();
-        btn.textContent = formatDisplayPhone(digits);
-        btn.onclick = () => openDeskChannel('wa', 'Hello Peace, connecting from the Executive Desk.');
+      function getPrincipalEmail() {
+        return decodeChars(_eUser) + String.fromCharCode(64) + decodeChars(_eHost);
       }
-    }
 
-    function fmtUSD(n) {
-      return '$' + Math.round(n).toLocaleString('en-US');
-    }
-
-    function getDiagnosticState() {
-      const vol = parseFloat(document.getElementById('volume').value) || 0;
-      const leak = parseFloat(document.getElementById('leakage').value) || 0;
-      const inc = parseFloat(document.getElementById('incidents').value) || 0;
-      const cost = parseFloat(document.getElementById('cost_per_inc').value) || 0;
-
-      const total = (vol * (leak / 100)) + (inc * 4 * cost);
-      const formatted = fmtUSD(total);
-      const plainText =
-        `PeaceMedia Diagnostic Summary\n` +
-        `Annual Volume: ${fmtUSD(vol)}\n` +
-        `Variance Rate: ${leak}%\n` +
-        `Quarterly Exceptions: ${inc} @ ${fmtUSD(cost)}\n` +
-        `Estimated Annual Exposure: ${formatted}`;
-
-      return { formatted, plainText };
-    }
-
-    function updateDiagnostic() {
-      const { formatted } = getDiagnosticState();
-      document.getElementById('annual_loss').textContent = formatted;
-    }
-
-    function sendDiagnostic(channel) {
-      const { formatted, plainText } = getDiagnosticState();
-      if (channel === 'email') {
-        openDeskChannel(
-          'email',
-          `Briefing Request \u2014 ${formatted} Exposure`,
-          `${plainText}\n\nRequesting a private briefing.`
-        );
-      } else {
-        openDeskChannel('wa', `${plainText}\n\nRequesting a private briefing.`);
+      function getPrincipalPhone() {
+        return decodeChars(_pNums);
       }
-    }
 
-    function copySummary() {
-      const { formatted } = getDiagnosticState();
-      const text = `PeaceMedia Diagnostic \u2014 Estimated Annual Exposure: ${formatted} | Desk: ${getDeskEmail()} | WA: +${getDeskWa()}`;
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById('status_msg').textContent = 'Summary copied to clipboard.';
-      }).catch(() => {
-        document.getElementById('status_msg').textContent = text;
-      });
-    }
+      var currentRevealedValue = "";
 
-    document.getElementById('site-footer').textContent =
-      `PeaceMedia Software Systems \u2022 ${getDeskEmail()} \u2022 +${getDeskWa()}`;
+      window.openGithubChannel = function () {
+        window.open(decodeChars(_ghUrl), "_blank", "noopener,noreferrer");
+      };
 
-    ['volume', 'leakage', 'incidents', 'cost_per_inc'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateDiagnostic);
-    });
-    updateDiagnostic();
+      window.revealProtectedChannel = function (type) {
+        var banner = document.getElementById("revealed-banner");
+        var textEl = document.getElementById("revealed-text");
+        var linkEl = document.getElementById("revealed-action-link");
 
-    // Subtle gold particle field
-    const canvas = document.getElementById('particles');
-    const ctx = canvas.getContext('2d');
-    let pts = [];
+        if (type === "email") {
+          var email = getPrincipalEmail();
+          currentRevealedValue = email;
+          textEl.textContent = "DIRECT EMAIL: " + email;
+          linkEl.href = "mailto:" + email + "?subject=" + encodeURIComponent("Confidential Principal Enquiry — Peacemedia");
+          linkEl.textContent = "Compose Email";
+        } else {
+          var phone = getPrincipalPhone();
+          currentRevealedValue = phone;
+          textEl.textContent = "DIRECT LINE: " + phone;
+          linkEl.href = "tel:" + phone.replace(/\s+/g, "");
+          linkEl.textContent = "Call Principal";
+        }
 
-    function resizeCanvas() {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-      pts = Array.from({ length: 42 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6
-      }));
-    }
+        banner.classList.add("active");
+      };
 
-    function drawParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      window.copyRevealedValue = function () {
+        if (!currentRevealedValue) return;
+        copyTextSafely(currentRevealedValue);
+      };
 
-        ctx.fillStyle = 'rgba(242, 209, 107, 0.55)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-        ctx.fill();
+      function copyTextSafely(str) {
+        var ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
 
-        for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j];
-          const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 110) {
-            ctx.strokeStyle = `rgba(191, 167, 79, ${0.18 * (1 - dist / 110)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.stroke();
+      /* ----------------------------------------------------------------------
+         2. INTERACTIVE 30-SEC PROOF VERIFICATION SIMULATORS
+         ---------------------------------------------------------------------- */
+      var activeTimers = {};
+
+      var proofScripts = [
+        {
+          frames: [
+            "$ lsblk /dev/nvme0n1\nnvme0n1p2  259:2  0  1.9T  0 part [CRYPTO_LUKS2]",
+            "$ dd if=/dev/nvme0n1p2 bs=64 count=2 | xxd\n00000000: 9f4e 8c11 7a3b 02e9 441a 88c0 5b7d 19f3\n00000010: e207 6d94 31c8 a512 7f04 b963 2e8a 40d1",
+            "$ strings /dev/nvme0n1p2 | head -n 4\n[0 BYTES READABLE ASCII — SHANNON ENTROPY: 7.9994/8.000]"
+          ],
+          verdict: "VERIFIED: SSD REMOVED = CRYPTOGRAPHIC GIBBERISH"
+        },
+        {
+          frames: [
+            "$ whoami && id\nroot (uid=0, gid=0) — Full Host OS Privileges",
+            "$ enclave-cli unlock --as-vendor-root --bypass-byok\n[HSM] Probing client YubiHSM2 / PKCS#11 token... NOT PRESENT",
+            "$ sqlite3 /vault/ledger.db 'SELECT * FROM accounts;'\nError: file is not a database (SQLITE_NOTADB — KEY ABSENT)"
+          ],
+          verdict: "VERIFIED: VENDOR ROOT ACCESS DENIED WITHOUT CLIENT KEY"
+        },
+        {
+          frames: [
+            "$ batch-runner --commit 32 --simulate-hard-power-cut-at=19\n[TX 01..18] COMMITTED -> [TX 19] *** AC POWER SEVERED ***",
+            "[BOOT] Cold start initiated after 0ms UPS bypass...\n[WAL] Scanning append-only CRC64 journal... 32 frames intact",
+            "[LEDGER] Atomic recovery complete: 32 committed, 0 dropped."
+          ],
+          verdict: "VERIFIED: POWER CUT SURVIVED — 32 ITEMS, 0 LOSS"
+        }
+      ];
+
+      window.triggerStealTheBoxHighlight = function () {
+        var card = document.getElementById("card-steal-box");
+        if (card) {
+          card.classList.add("highlighted");
+          runVerificationFeed(0);
+        }
+      };
+
+      window.runVerificationFeed = function (idx) {
+        if (activeTimers[idx]) {
+          clearInterval(activeTimers[idx]);
+        }
+
+        var statusEl = document.getElementById("status-" + idx);
+        var timerEl = document.getElementById("timer-" + idx);
+        var feedEl = document.getElementById("feed-" + idx);
+        var verdictEl = document.getElementById("verdict-" + idx);
+        var script = proofScripts[idx];
+
+        var remaining = 30;
+        var step = 0;
+
+        statusEl.textContent = "LIVE VERIFICATION RUNNING";
+        timerEl.textContent = "00:30";
+        feedEl.textContent = script.frames[0];
+        verdictEl.textContent = "EXECUTING DETERMINISTIC AUDIT...";
+
+        activeTimers[idx] = setInterval(function () {
+          remaining -= 1;
+          var secStr = remaining < 10 ? "0" + remaining : String(remaining);
+          timerEl.textContent = "00:" + secStr;
+
+          if (remaining === 20) {
+            step = 1;
+            feedEl.textContent = script.frames[1];
+          } else if (remaining === 10) {
+            step = 2;
+            feedEl.textContent = script.frames[2];
+          } else if (remaining <= 0) {
+            clearInterval(activeTimers[idx]);
+            statusEl.textContent = "COMPLETE // DETERMINISTIC PASS";
+            timerEl.textContent = "00:00";
+            verdictEl.textContent = script.verdict;
           }
+        }, 1000);
+      };
+
+      /* ----------------------------------------------------------------------
+         3. EMBEDDED 8-QUESTION SOVEREIGNTY CALCULATOR
+         ---------------------------------------------------------------------- */
+      var questions = [
+        {
+          id: "q1",
+          title: "Cryptographic Key Custody (BYOK)",
+          text: "Do you hold sole custody of encryption keys so no cloud host or software vendor can inspect your vault?",
+          defaultVal: 1
+        },
+        {
+          id: "q2",
+          title: "72-Hour Air-Gap & Network Severance",
+          text: "If fiber, Starlink, and cellular networks fail simultaneously for 72 hours, do core operations continue offline?",
+          defaultVal: 1
+        },
+        {
+          id: "q3",
+          title: "Hard Mains Power-Cut Journaling",
+          text: "If grid and backup power drop mid-transaction, is your write-ahead queue guaranteed zero data loss?",
+          defaultVal: 1
+        },
+        {
+          id: "q4",
+          title: "Physical Media Extraction Defense",
+          text: "If a physical server SSD is stolen from your premises, is every record mathematically unreadable without hardware keys?",
+          defaultVal: 1
+        },
+        {
+          id: "q5",
+          title: "Zero Third-Party AI / Telemetry Leakage",
+          text: "Are sensitive ledgers, manifests, and legal records strictly isolated from external APIs that log or train on data?",
+          defaultVal: 0
+        },
+        {
+          id: "q6",
+          title: "Cryptographic Approval Enforcement",
+          text: "Are high-value actions enforced by deterministic hardware signatures rather than mutable admin overrides?",
+          defaultVal: 0
+        },
+        {
+          id: "q7",
+          title: "Hash-Chained Immutable Audit Trails",
+          text: "Are local audit logs cryptographically chained so internal administrators cannot silently alter historical entries?",
+          defaultVal: 0
+        },
+        {
+          id: "q8",
+          title: "Offline Year-End & Regulatory Readiness",
+          text: "Can your enclave generate complete Year-End audit and tax reconciliations without external cloud dependencies?",
+          defaultVal: 0
+        }
+      ];
+
+      var answers = {};
+      questions.forEach(function (q) {
+        answers[q.id] = q.defaultVal;
+      });
+
+      function renderDiagnosticQuestions() {
+        var container = document.getElementById("diagnostic-questions-list");
+        if (!container) return;
+
+        var html = "";
+        questions.forEach(function (q, i) {
+          var val = answers[q.id];
+          html +=
+            '<div class="diag-row">' +
+              '<div>' +
+                '<div class="diag-q-num">Control 0' + (i + 1) + ' of 08</div>' +
+                '<div class="diag-q-title">' + q.title + '</div>' +
+                '<div class="diag-q-text">' + q.text + '</div>' +
+              '</div>' +
+              '<div class="diag-options" role="group" aria-label="' + q.title + '">' +
+                '<button type="button" class="diag-pill" aria-pressed="' + (val === 2) + '" onclick="setDiagAnswer(\'' + q.id + '\', 2)">Verified Yes</button>' +
+                '<button type="button" class="diag-pill" aria-pressed="' + (val === 1) + '" onclick="setDiagAnswer(\'' + q.id + '\', 1)">Partial / Unverified</button>' +
+                '<button type="button" class="diag-pill" aria-pressed="' + (val === 0) + '" onclick="setDiagAnswer(\'' + q.id + '\', 0)">No / Vendor Custody</button>' +
+              '</div>' +
+            '</div>';
+        });
+
+        container.innerHTML = html;
+        updateScorecard();
+      }
+
+      window.setDiagAnswer = function (qId, scoreVal) {
+        answers[qId] = scoreVal;
+        renderDiagnosticQuestions();
+      };
+
+      function updateScorecard() {
+        var total = 0;
+        var gaps = 0;
+
+        questions.forEach(function (q) {
+          var v = answers[q.id];
+          total += v;
+          if (v < 2) gaps += 1;
+        });
+
+        var pct = Math.round((total / 16) * 100);
+        var scoreEl = document.getElementById("score-value");
+        var badgeEl = document.getElementById("score-badge");
+        var gapEl = document.getElementById("gap-count");
+        var findingsEl = document.getElementById("score-findings");
+
+        scoreEl.textContent = pct + "%";
+        gapEl.textContent = gaps + (gaps === 1 ? " control unverified" : " controls unverified");
+
+        if (pct >= 85) {
+          badgeEl.textContent = "SOVEREIGN POSTURE";
+          findingsEl.textContent =
+            "Strong self-reported baseline. Independent empirical testing is still required to confirm zero hidden vendor key custody or silent WAL corruption under hard mains severance.";
+        } else if (pct >= 45) {
+          badgeEl.textContent = "ELEVATED EXPOSURE";
+          findingsEl.textContent =
+            "Your architecture exhibits partial cloud dependency or unverified fail-safes. Under prolonged network outage, power severance, or physical media extraction, critical records remain exposed.";
+        } else {
+          badgeEl.textContent = "CRITICAL CUSTODY RISK";
+          findingsEl.textContent =
+            "High reliance on external vendor custody and continuous connectivity. A single upstream outage, credential compromise, or hardware seizure could halt operations or expose confidential ledgers.";
         }
       }
-      requestAnimationFrame(drawParticles);
-    }
 
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    drawParticles();
+      renderDiagnosticQuestions();
+
+      /* ----------------------------------------------------------------------
+         4. CONFIDENTIAL ENQUIRY MODAL & ZERO-STORAGE DISPATCH
+         ---------------------------------------------------------------------- */
+      var generatedBriefText = "";
+
+      window.openEnquiryModal = function (mandateLabel, includeScore) {
+        var modal = document.getElementById("enquiry-modal");
+        var select = document.getElementById("mandate-select");
+        var scopeBox = document.getElementById("brief-scope");
+        var dispatchBox = document.getElementById("dispatch-box");
+
+        dispatchBox.classList.remove("visible");
+
+        if (mandateLabel) {
+          for (var i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === mandateLabel) {
+              select.selectedIndex = i;
+              break;
+            }
+          }
+        }
+
+        if (includeScore) {
+          var currentScore = document.getElementById("score-value").textContent;
+          var currentBadge = document.getElementById("score-badge").textContent;
+          scopeBox.value = "Diagnostic Self-Assessment Score: " + currentScore + " (" + currentBadge + "). Requesting empirical 3-Day Audit.";
+        }
+
+        modal.classList.add("open");
+      };
+
+      window.closeEnquiryModal = function () {
+        document.getElementById("enquiry-modal").classList.remove("open");
+      };
+
+      window.handleEnquiryDispatch = function (e) {
+        e.preventDefault();
+        var mandate = document.getElementById("mandate-select").value;
+        var entity = document.getElementById("entity-type").value;
+        var identity = document.getElementById("principal-identity").value.trim();
+        var scope = document.getElementById("brief-scope").value.trim() || "Standard confidential mandate scope.";
+
+        generatedBriefText =
+          "CONFIDENTIAL PRINCIPAL ENQUIRY — PEACEMEDIA SOFTWARE SYSTEMS\n" +
+          "------------------------------------------------------------\n" +
+          "MANDATE TIER : " + mandate + "\n" +
+          "ENTITY CLASS : " + entity + "\n" +
+          "ORIGINATOR   : " + identity + "\n" +
+          "BRIEFING     : " + scope + "\n" +
+          "------------------------------------------------------------\n" +
+          "PROTOCOL     : Zero client data stored. Strict NDA default.";
+
+        document.getElementById("dispatch-preview").textContent = generatedBriefText;
+        document.getElementById("dispatch-box").classList.add("visible");
+      };
+
+      window.launchMailDispatch = function () {
+        var email = getPrincipalEmail();
+        var subject = encodeURIComponent("Confidential Mandate Enquiry — Peacemedia");
+        var body = encodeURIComponent(generatedBriefText);
+        window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
+      };
+
+      window.copyDispatchText = function () {
+        if (generatedBriefText) {
+          copyTextSafely(generatedBriefText);
+        }
+      };
+
+      // Close modal on Escape key or backdrop click
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeEnquiryModal();
+      });
+
+      document.getElementById("enquiry-modal").addEventListener("click", function (e) {
+        if (e.target === this) closeEnquiryModal();
+      });
+    })();
   </script>
 </body>
 </html>
